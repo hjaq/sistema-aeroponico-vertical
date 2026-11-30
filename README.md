@@ -15,14 +15,14 @@ Sistema de monitoreo y control automatizado con **ESP32** para un cultivo aerop�
 - Controla la nebulización por ciclos de día y de noche, y dosifica los concentrados A y B y el corrector de pH con tiempo de mezcla.
 - Avisa de heladas, de la falta o el exceso de luz, del nivel bajo del depósito, de una torre sin niebla y de los sensores que no responden.
 - Sigue controlando el cultivo aunque se caiga el internet: la lógica vive en el ESP32.
-- Usa recetas por cultivo (lechuga, albahaca, espinaca, perejil y fresa) que se pueden crear, editar y eliminar.
+- Usa parámetros de cultivo (lechuga, albahaca, espinaca, perejil y fresa) que se pueden crear, editar y eliminar.
 - Tiene dos perfiles: el administrador opera y configura; el técnico agrícola solo consulta.
 
 ## Demostración
 
 Ábrela en línea en **https://hjaq.github.io/sistema-aeroponico-vertical/** o abre `index.html` en el navegador. Funciona sin instalar nada y con **datos simulados**: el reloj del cultivo va 30 veces más rápido para que se vean los ciclos. En **Configuración → Probar situaciones** puedes provocar una helada, vaciar el depósito, tapar los nebulizadores de una torre o cortar el WiFi.
 
-La app tiene 4 secciones: **Monitoreo** (con la vista de las torres), **Historial**, **Control** y **Configuración** (recetas, sesión y apariencia).
+La app tiene 4 secciones: **Monitoreo** (con la vista de las torres), **Historial**, **Control** y **Configuración** (parámetros de cultivo, sesión y apariencia).
 
 | Monitoreo | Torres | Historial | Control | Configuración |
 |---|---|---|---|---|
