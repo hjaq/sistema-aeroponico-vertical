@@ -1,11 +1,8 @@
-<title>Sistema Aeropónico Vertical</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>SAV · Sistema Aeropónico Vertical</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-/* Layout: patrón de Google Home adaptado — mosaicos (tiles) en cuadrícula; 3 pestañas (Inicio, Actividad, Automatización) con barra inferior en el celular
-   y riel lateral desde 900 px; ajustes en el encabezado. Formas de Material 3: mosaicos de 24 px, botones en píldora.
-   Color: neutros con tinte verde; equipo encendido = relleno tonal verde; ámbar y rojo sólo para avisos (ISA-101); gráficas en azul Okabe-Ito. */
+/* Diseño general: mosaicos en cuadrícula y barra de pestañas */
 :root {
   --leaf: #5aa65f; --leaf-2: #2e7d32; --root: #c8b089; --chamber: #e4e9e3; --water: #b9dcf2; --water-line: #0072b2;
   --bg: #f2f5f1; --surface: #ffffff; --surface-2: #e9eee8; --line: #d9e0d8;
@@ -34,7 +31,7 @@
 
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.45; }
-h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
@@ -65,7 +62,7 @@ header.top { display: flex; align-items: center; gap: 8px; padding-block: 16px 6
 .icon-btn[aria-pressed=true] { background: var(--tonal); color: var(--on-tonal); }
 .icon-btn svg { width: 22px; height: 22px; }
 
-/* Navegación: barra inferior (celular) o riel lateral (tablet y PC) */
+/* Navegación: barra abajo en celular y a la izquierda en PC */
 nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface-2); display: grid; grid-template-columns: repeat(4, 1fr);
   padding: 8px max(8px, env(safe-area-inset-left, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-right, 0px)); }
 nav.tabs button { border: 0; background: transparent; display: grid; justify-items: center; gap: 4px; padding: 4px 2px; min-height: 60px; color: var(--muted); font-size: 12.5px; font-weight: 500; }
@@ -101,7 +98,7 @@ section[data-view][hidden] { display: none; }
 .tile[data-s=warn] .word, .tile[data-s=warn] .word svg { color: var(--warn); }
 .tile[data-s=bad] .word, .tile[data-s=bad] .word svg { color: var(--bad); }
 
-/* Mosaico de equipo: encendido = relleno tonal */
+/* Mosaico de equipo: si está encendido se pinta de color */
 .dev { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; min-height: 84px; padding: 12px 14px; }
 .dev .ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--muted); }
 .dev .ic svg { width: 22px; height: 22px; }
@@ -131,7 +128,7 @@ section[data-view][hidden] { display: none; }
 .alert .lv { font-size: 11.5px; font-weight: 700; letter-spacing: .6px; color: var(--warn); }
 .alert.bad .lv { color: var(--bad); }
 
-/* Píldoras, interruptores, botones */
+/* Botones e interruptores */
 .btn { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-ctl); padding: 10px 18px; min-height: 44px; font-weight: 600; font-size: 14px; }
 .btn:hover:not(:disabled) { background: var(--surface-2); }
 .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
@@ -160,7 +157,7 @@ section[data-view][hidden] { display: none; }
 .row .d { font-size: 13px; color: var(--muted); }
 .confirm { background: var(--warn-soft); box-shadow: inset 0 0 0 2px var(--warn); border-radius: 18px; padding: 14px; display: grid; gap: 10px; font-size: 14px; margin-top: 12px; }
 
-/* Automatización */
+/* Pestaña Control */
 .carousel { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
 .next { scroll-snap-align: start; background: var(--surface); border-radius: var(--r-tile); padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
 .next .when { font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--brand); }
@@ -187,8 +184,19 @@ section[data-view][hidden] { display: none; }
 .inline-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .inline-form input { flex: 1 1 180px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 9px 12px; min-height: 44px; }
 .msg-ok { color: var(--brand); font-weight: 600; } .msg-err { color: var(--bad); font-weight: 600; }
+/* Pantalla de inicio de sesion */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+.login[hidden], .shell[hidden] { display: none; }
+.login-card { width: 100%; max-width: 380px; background: var(--surface); border-radius: var(--r-tile); padding: 28px 22px; display: grid; gap: 14px; }
+.login-card .logo { width: 52px; height: 52px; }
+.login-card h1 { font-size: 34px; line-height: 1.05; letter-spacing: .02em; }
+.login-card .sub-marca { margin: 2px 0 8px; font-weight: 600; color: var(--muted); }
+abbr[title] { text-decoration: none; }
+.login-card .btn { width: 100%; }
+.login-card .sep { text-align: center; font-size: 12.5px; color: var(--muted); }
+.sesion { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 
-/* Actividad */
+/* Pestaña Historial */
 svg.plot { width: 100%; height: 220px; }
 svg.plot text { fill: var(--muted); font-size: 11px; font-family: var(--f-body); }
 svg.plot .grid { stroke: var(--line); }
@@ -208,7 +216,7 @@ svg.plot .grid { stroke: var(--line); }
 .feed time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
 .feed .who { display: block; font-size: 12px; color: var(--muted); }
 
-/* Hoja inferior */
+/* Panel de detalle que sale desde abajo */
 .sheet-bg { position: fixed; inset: 0; z-index: 40; background: var(--scrim); display: grid; align-items: end; justify-items: center; }
 @media (min-width: 900px) { .sheet-bg { align-items: center; } }
 .sheet { background: var(--surface); width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto; border-radius: 28px 28px 0 0;
@@ -237,7 +245,7 @@ details.card > summary::after { content: "+"; font-size: 22px; color: var(--mute
 details.card[open] > summary::after { content: "−"; }
 details.card[open] > summary { margin-bottom: 12px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-/* Ficha del cultivo con ilustración del módulo aeropónico por zonas */
+/* Ficha del cultivo con el dibujo de la torre */
 .hero { background: var(--surface); border-radius: 28px; padding: 18px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 760px) { .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; } }
 .hero .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--brand); }
@@ -268,7 +276,7 @@ details.card[open] > summary { margin-bottom: 12px; }
 @keyframes mist { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { .mist.on circle { animation: none; } }
 
-/* Mosaico de medición: valor + barra de rango (bullet graph) + estado */
+/* Mosaico de cada variable: valor, barra con el rango ideal y estado */
 .meas { min-height: 0; gap: 6px; }
 .meas .num { font-family: var(--f-display); font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.05; }
 .meas .num small { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 3px; }
@@ -283,6 +291,19 @@ details.card[open] > summary { margin-bottom: 12px; }
 .meas[data-s=warn] .state, .meas[data-s=warn] .state svg { color: var(--warn); }
 .meas[data-s=bad] .state, .meas[data-s=bad] .state svg { color: var(--bad); }
 .meas .eff { font-size: 12.5px; color: var(--fg); }
+/* Torres */
+.torres-card { display: grid; gap: 12px; }
+.torres-card .resumen { margin: 0; font-weight: 700; }
+.mini-torres { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 700px) { .mini-torres { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+.mini { border: 0; border-radius: 12px; min-height: 44px; background: var(--tonal); color: var(--on-tonal); display: flex; align-items: center; justify-content: center; gap: 3px; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px; padding: 0 2px; }
+.mini svg { width: 13px; height: 13px; flex: none; }
+.mini[data-s=warn] { background: var(--warn-soft); color: var(--warn); box-shadow: inset 0 0 0 2px var(--warn); }
+.mini[data-s=bad] { background: var(--bad-soft); color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); }
+.mini[data-s=off] { background: var(--bad-soft); color: var(--bad); outline: 2px dashed var(--bad); outline-offset: -2px; }
+.tile[data-s=off] { background: var(--bad-soft); outline: 2px dashed var(--bad); outline-offset: -2px; }
+.tile[data-s=off] .state, .tile[data-s=off] .num, .tile[data-s=off] .state svg { color: var(--bad); }
+.field select { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 12px; padding: 9px 12px; min-height: 44px; width: 100%; font: inherit; }
 
 /* Recetas */
 .recipes { display: grid; gap: 10px; }
@@ -298,12 +319,26 @@ details.card[open] > summary { margin-bottom: 12px; }
 .edit { display: grid; gap: 10px; background: var(--surface); color: var(--fg); border-radius: 14px; padding: 12px; }
 </style>
 
-<div class="shell">
+<!-- INICIO DE SESION (CU-01) -->
+<section class="login" id="pantallaLogin">
+  <form class="login-card" id="formLogin" novalidate>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 8"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 6.5 7 6.5"/></svg></div>
+    <div><h1><abbr title="Sistema Aeropónico Vertical">SAV</abbr></h1><p class="sub-marca">Sistema Aeropónico Vertical</p><p class="hint">Agronegocios Xilema S.A.C. · Ingresa con la cuenta que te entregó el administrador.</p></div>
+    <label class="field" for="loginCorreo">Correo electrónico<input type="email" id="loginCorreo" autocomplete="username" required></label>
+    <label class="field" for="loginClave">Contraseña<input type="password" id="loginClave" autocomplete="current-password" required></label>
+    <p class="msg-err" id="loginError" role="alert"></p>
+    <button type="submit" class="btn primary" id="btnEntrar">Entrar</button>
+    <p class="sep">¿Solo quieres ver cómo funciona?</p>
+    <button type="button" class="btn" id="btnDemo">Ver demostración con datos simulados</button>
+  </form>
+</section>
+
+<div class="shell" hidden>
   <nav class="tabs" role="tablist" aria-label="Secciones">
     <button role="tab" id="tab-monitoreo" data-tab="monitoreo" aria-selected="true"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Monitoreo</button>
     <button role="tab" id="tab-historial" data-tab="historial" aria-selected="false"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M5 15l4-5 4 3 6-7"/></svg></span>Historial</button>
     <button role="tab" id="tab-control" data-tab="control" aria-selected="false"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/></svg></span>Control</button>
-    <button role="tab" id="tab-recetas" data-tab="recetas" aria-selected="false"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 8"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 6.5 7 6.5"/></svg></span>Recetas</button>
+    <button role="tab" id="tab-configuracion" data-tab="configuracion" aria-selected="false"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Configuración</button>
   </nav>
 
   <div class="app">
@@ -312,10 +347,9 @@ details.card[open] > summary { margin-bottom: 12px; }
     <header class="top">
       <div class="brand">
         <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 8"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 6.5 7 6.5"/></svg></div>
-        <div><h1>Sistema Aeropónico Vertical</h1><p id="profileLine">Receta: Lechuga</p></div>
+        <div><h1><abbr title="Sistema Aeropónico Vertical">SAV</abbr></h1><p>Sistema Aeropónico Vertical</p><span id="profileLine" hidden></span></div>
       </div>
       <div class="conn" id="conn" data-s="ok" role="status"><span class="dot"></span><span id="connText">En línea</span></div>
-      <button type="button" class="icon-btn" id="btnSettings" aria-pressed="false" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </header>
 
     <main>
@@ -323,7 +357,7 @@ details.card[open] > summary { margin-bottom: 12px; }
       <section data-view="monitoreo" aria-labelledby="tab-monitoreo">
         <div class="hero">
           <div>
-            <div class="eyebrow">Cultivo actual · 12 columnas aeropónicas al aire libre · 480 plantas</div>
+            <div class="eyebrow" id="eyebrowCultivo">Cultivo actual · 12 torres aeropónicas al aire libre · 480 plantas</div>
             <h2 id="cropName">Lechuga</h2>
             <div class="meta" id="cropMeta">-</div>
             <div class="status-line" id="summary" data-s="ok"><span class="big" id="sumIcon"></span><div><b id="sumTitle">Tus plantas están bien</b><span class="sub" id="sumSub">-</span></div></div>
@@ -338,8 +372,25 @@ details.card[open] > summary { margin-bottom: 12px; }
         <div class="grid" id="varsAir"></div>
         <div class="sec-head"><h2>Zona radicular · solución nutritiva</h2></div>
         <div class="grid" id="varsRoot"></div>
+        <div class="sec-head"><h2>Torres · cámara de raíces</h2><button type="button" class="btn" data-ir="torres">Ver torres</button></div>
+        <div class="card torres-card">
+          <p class="resumen" id="torresTexto">-</p>
+          <div class="mini-torres" id="torresMini"></div>
+          <p class="hint">Humedad mínima en la cámara de raíces: 85 %. Toca una torre para ver su detalle.</p>
+        </div>
         <div class="sec-head"><h2>Actuadores</h2><span class="hint" id="modeLine">Modo automático</span></div>
         <div class="grid" id="devs"></div>
+      </section>
+
+      <!-- TORRES -->
+      <section data-view="torres" aria-label="Torres" hidden>
+        <div class="btns"><button type="button" class="btn" data-ir="monitoreo">← Volver a Monitoreo</button></div>
+        <div class="card">
+          <h2 style="margin:0 0 6px">Torres</h2>
+          <p class="resumen" id="torresTabTexto" style="margin:0 0 6px;font-weight:700">-</p>
+          <p class="hint">Cada torre tiene 2 nebulizadores y un sensor de humedad en su cámara de raíces. Con niebla correcta la humedad pasa de 85 %; si una torre baja, revisa sus nebulizadores. El sistema está hecho para 12 torres (bomba, ramales y bus RS485); una torre que no se usa se desactiva.</p>
+        </div>
+        <div class="grid" id="listaTorres"></div>
       </section>
 
       <!-- HISTORIAL -->
@@ -369,12 +420,12 @@ details.card[open] > summary { margin-bottom: 12px; }
         </div>
         <div class="sec-head"><h2>Próximas acciones</h2></div>
         <div class="carousel" id="nexts"></div>
-        <div class="sec-head"><h2>Lazos de control</h2><p class="hint">Consignas de la receta en uso · se editan en Recetas</p></div>
+        <div class="sec-head"><h2>Lazos de control</h2><p class="hint">Consignas de la receta en uso · se editan en Configuración</p></div>
         <div class="rules" id="rules"></div>
       </section>
 
-      <!-- RECETAS -->
-      <section data-view="recetas" aria-labelledby="tab-recetas" hidden>
+      <!-- CONFIGURACIÓN: recetas, ciclo, sesión y apariencia -->
+      <section data-view="configuracion" aria-labelledby="tab-configuracion" hidden>
         <div class="card">
           <div class="sec-head" style="margin:0 0 6px"><h2 style="margin:0">Recetas de cultivo</h2><div class="btns"><button type="button" class="btn" id="btnRestore" hidden>Restaurar recetas de fábrica</button><button type="button" class="btn tonal" id="btnNewProfile">+ Crear receta</button></div></div>
           <p class="hint" style="margin-bottom:12px">Recetas para torre aeropónica vertical de PVC (hortalizas de hoja, aromáticas y fresa). Cada receta reúne las consignas de un cultivo: solución nutritiva, clima y luz, nebulización y dosificación. Activa la del cultivo sembrado.</p>
@@ -385,11 +436,8 @@ details.card[open] > summary { margin-bottom: 12px; }
           <h2>Ciclo de cultivo actual</h2>
           <div class="fields"><label class="field" for="sowDate">Fecha de siembra o trasplante<input type="date" id="sowDate"></label><div class="field"><span>Días de cultivo</span><b id="sowDays" style="font-family:var(--f-display);font-size:26px">-</b></div></div>
         </div>
-      </section>
-
-      <!-- AJUSTES (desde el encabezado) -->
-      <section data-view="ajustes" aria-label="Ajustes" hidden>
-        <div class="btns"><button type="button" class="btn" id="btnBack">← Volver</button></div>
+        <div class="card"><h2>Sesión</h2>
+          <div class="sesion"><div><b id="sesionCorreo">-</b><p class="hint" id="sesionRol">-</p></div><button type="button" class="btn" id="btnSalir">Cerrar sesión</button></div></div>
         <div class="card"><h2>Apariencia</h2>
           <div class="seg" id="theme" role="group" aria-label="Tema">
             <button type="button" data-th="system" aria-pressed="true">Como el celular</button><button type="button" data-th="light" aria-pressed="false">Claro</button><button type="button" data-th="dark" aria-pressed="false">Oscuro</button>
@@ -402,6 +450,7 @@ details.card[open] > summary { margin-bottom: 12px; }
             <button type="button" class="btn" data-sim="heat">Ola de calor</button>
             <button type="button" class="btn" data-sim="frost">Helada en la madrugada</button>
             <button type="button" class="btn" data-sim="ec">CE elevada</button>
+            <button type="button" class="btn" data-sim="clog" id="btnTapar">Tapar los nebulizadores de una torre</button>
             <button type="button" class="btn" data-sim="cut" id="btnCut">Cortar el WiFi</button>
           </div>
         </details>
@@ -413,20 +462,24 @@ details.card[open] > summary { margin-bottom: 12px; }
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div id="sheetHost"></div>
 
+<!-- Firebase (SDK web 9.23, version compat) -->
+<script src="https://cdn.jsdelivr.net/npm/firebase@9.23.0/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@9.23.0/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@9.23.0/firebase-database-compat.js"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
-const store = {
+const almacen = {
   get(k, d) { try { const v = localStorage.getItem("micultivo-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem("micultivo-" + k, JSON.stringify(v)); } catch (e) {} },
 };
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const fmt = (v, d = 1) => v == null ? "--" : v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false });
-const hhmm = t => new Date(t).toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit", hour12: false });
-const dmy = t => new Date(t).toLocaleDateString("es-PE", { day: "numeric", month: "short" });
-const dur = s => s >= 60 ? Math.ceil(s / 60) + " min" : Math.max(0, Math.ceil(s)) + " s";
+const escaparHtml = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const formatoNum = (v, d = 1) => v == null ? "--" : v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false });
+const horaMin = t => new Date(t).toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit", hour12: false });
+const diaMes = t => new Date(t).toLocaleDateString("es-PE", { day: "numeric", month: "short" });
+const duracion = s => s >= 60 ? Math.ceil(s / 60) + " min" : Math.max(0, Math.ceil(s)) + " s";
 
-const IC = {
+const ICONOS = {
   ok: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
   warn: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3L22.5 20.5h-21z"/></svg>`,
   bad: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/></svg>`,
@@ -442,568 +495,919 @@ const IC = {
   user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`,
 };
 
-/* ===== Recetas por cultivo (aptas para torre aeropónica vertical de PVC: hojas y aromáticas de porte bajo, y fresa) =====
+/* ===== Recetas por cultivo (hortalizas de hoja, aromáticas y fresa) =====
    Lechuga: consignas del informe (sección 1.1.3).
    Albahaca, espinaca, perejil y fresa: Singh y Dunn (OSU Extension, HLA-6722). Las demás consignas parten de la lechuga hasta que el técnico las ajuste.
    Cultivo al aire libre bajo malla raschel: no hay luces ni ventilador; la luz se mide (BH1750) y se resume como luz diaria (DLI, Mattson, 2016). */
-const BASE = { riegoOn: 15, pausaDia: 180, pausaNoche: 300, diaIni: "06:00", diaFin: "18:00", humMax: 80, heladaMin: 2, dliMin: 13, dliMax: 17,
-  aguaMin: 16, aguaMax: 24, aireMin: 10, aireMax: 27, doseEc: 2, dosePh: 1.5, mezcla: 10 };
-const OSU = "Singh y Dunn, OSU Extension";
-const BUILTIN = {
-  lechuga:  { ...BASE, name: "Lechuga",  phMin: 5.6, phMax: 6.2, ecMin: 0.8,  ecMax: 1.2,  src: "Informe, sección 1.1.3" },
-  albahaca: { ...BASE, name: "Albahaca", phMin: 5.5, phMax: 6.0, ecMin: 1.0,  ecMax: 1.6,  src: OSU },
-  espinaca: { ...BASE, name: "Espinaca", phMin: 6.0, phMax: 7.0, ecMin: 1.8,  ecMax: 2.3,  src: OSU + " · sensible a Pythium" },
-  perejil:  { ...BASE, name: "Perejil",  phMin: 6.0, phMax: 6.5, ecMin: 1.8,  ecMax: 2.2,  src: OSU },
-  fresa:    { ...BASE, name: "Fresa",    phMin: 5.8, phMax: 6.2, ecMin: 1.8,  ecMax: 2.2,  src: OSU + " (pH 6,0 ± 0,2)" },
+const CONSIGNAS_BASE = { riegoSeg: 15, pausaDia: 180, pausaNoche: 300, diaIni: "06:00", diaFin: "18:00", humMax: 80, heladaMin: 2, dliMin: 13, dliMax: 17,
+  aguaMin: 16, aguaMax: 24, aireMin: 10, aireMax: 27, dosisCE: 2, dosisPH: 1.5, mezcla: 10 };
+const FUENTE_OSU = "Singh y Dunn, OSU Extension";
+const RECETAS_FABRICA = {
+  lechuga:  { ...CONSIGNAS_BASE, name: "Lechuga",  phMin: 5.6, phMax: 6.2, ecMin: 0.8,  ecMax: 1.2,  src: "Informe, sección 1.1.3" },
+  albahaca: { ...CONSIGNAS_BASE, name: "Albahaca", phMin: 5.5, phMax: 6.0, ecMin: 1.0,  ecMax: 1.6,  src: FUENTE_OSU },
+  espinaca: { ...CONSIGNAS_BASE, name: "Espinaca", phMin: 6.0, phMax: 7.0, ecMin: 1.8,  ecMax: 2.3,  src: FUENTE_OSU + " · sensible a Pythium" },
+  perejil:  { ...CONSIGNAS_BASE, name: "Perejil",  phMin: 6.0, phMax: 6.5, ecMin: 1.8,  ecMax: 2.2,  src: FUENTE_OSU },
+  fresa:    { ...CONSIGNAS_BASE, name: "Fresa",    phMin: 5.8, phMax: 6.2, ecMin: 1.8,  ecMax: 2.2,  src: FUENTE_OSU + " (pH 6,0 ± 0,2)" },
 };
-const LECHUGA = BUILTIN.lechuga;
-const INTENSITY = { suave: [240, 400], normal: [180, 300], intensa: [120, 200] };
-let profiles = store.get("recetas-v5", null) || {};
-for (const [id, r] of Object.entries(BUILTIN)) if (!profiles[id]) profiles[id] = { ...r, builtin: true };
-let activeId = store.get("receta-activa", "lechuga"); if (!profiles[activeId]) activeId = "lechuga";
-const P = () => profiles[activeId];
-const saveProfiles = () => { store.set("recetas-v5", profiles); store.set("receta-activa", activeId); };
-let sowDate = store.get("siembra", null);
-
-/* ===== Simulador del ESP32 (reemplaza la lectura de Firebase en esta demostración) ===== */
-const SPEED = 30, STEP = 5 * 60000;
-const start = new Date(); start.setHours(10, 20, 0, 0);
-const sim = {
-  t: +start, s: { lvl: 62, ec: 0.78, ph: 6.02, at: 22.4, hum: 68, wt: 19.6, lux: 0, dli: 0 },
-  relays: { riego: true }, cycleAt: +start, dliYest: 14.2, day: null, frostOn: false,
-  dosing: null, lastDose: null, heat: 0, wifi: true,
+let recetas = almacen.get("recetas-v6", null) || {};
+for (const [id, r] of Object.entries(RECETAS_FABRICA)) if (!recetas[id]) recetas[id] = { ...r, builtin: true };
+let idRecetaActiva = almacen.get("receta-activa", "lechuga"); if (!recetas[idRecetaActiva]) idRecetaActiva = "lechuga";
+const recetaActual = () => recetas[idRecetaActiva];
+const guardarRecetas = () => {
+  if (modoReal) { subirRecetas(); return; }
+  almacen.set("recetas-v6", recetas); almacen.set("receta-activa", idRecetaActiva);
 };
-const ui = { auto: true, last: Date.now(), events: [], tab: "monitoreo", prevTab: "monitoreo", hv: "ph", hp: "dia", autoConfirm: false, sheet: null, sheetConfirm: null, alertKeys: new Set() };
+let fechaSiembra = almacen.get("siembra", null);
 
-const toMin = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
-function isDay(t) {
-  const d = new Date(t), m = d.getHours() * 60 + d.getMinutes(), on = toMin(P().diaIni), off = toMin(P().diaFin);
+/* ===== Simulador: en el sistema real estos datos llegan del ESP32 por Firebase ===== */
+const VELOCIDAD = 30, PASO_HISTORIAL = 5 * 60000;
+const inicio = new Date(); inicio.setHours(10, 20, 0, 0);
+const simulador = {
+  t: +inicio, s: { lvl: 62, ec: 0.78, ph: 6.02, at: 22.4, hum: 68, wt: 19.6, lux: 0, dli: 0 },
+  reles: { riego: true }, inicioCiclo: +inicio, luzAyer: 14.2, diaActual: null, heladaActiva: false,
+  dosisEnCurso: null, ultimaDosis: null, calorExtra: 0, conWifi: true,
+};
+const vista = { automatico: true, ultimaLectura: Date.now(), eventos: [], pestana: "monitoreo", varHistorial: "ph", periodoHistorial: "dia", confirmarManual: false, panel: null, confirmacionPanel: null, clavesAlarmas: new Set() };
+
+const aMinutos = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+function esDeDia(t) {
+  const d = new Date(t), m = d.getHours() * 60 + d.getMinutes(), on = aMinutos(recetaActual().diaIni), off = aMinutos(recetaActual().diaFin);
   if (on === off) return true;
   return on < off ? (m >= on && m < off) : (m >= on || m < off);
 }
-function minsTo(t, hm) { const d = new Date(t), now = d.getHours() * 60 + d.getMinutes(); let m = toMin(hm) - now; if (m <= 0) m += 1440; return m; }
-const noise = a => (Math.random() - .5) * 2 * a;
+const ruido = a => (Math.random() - .5) * 2 * a;
 /* Ayacucho, noviembre: aire de ~10 a ~22 °C; sol de 06:00 a 18:00. Bajo malla raschel de 65 % de sombra el BH1750 ve ~28 000 lx al mediodía (≈14 mol/m²·día). Depósito de 122,5 L: la solución sigue de cerca al aire. */
-const hourOf = t => { const d = new Date(t); return d.getHours() + d.getMinutes() / 60; };
-const airAt = h => 16.5 + 6 * Math.sin((h - 9) / 24 * 2 * Math.PI);
-const luxAt = (h, cloud = 1) => h > 6 && h < 18 ? 28000 * Math.sin((h - 6) / 12 * Math.PI) * cloud : 0;
-const PPFD_LUX = 54; /* luz solar: 54 lx ≈ 1 µmol·m⁻²·s⁻¹ (Runkle, 2012) */
+const horaDe = t => { const d = new Date(t); return d.getHours() + d.getMinutes() / 60; };
+const tempAireEsperada = h => 16.5 + 6 * Math.sin((h - 9) / 24 * 2 * Math.PI);
+const luzEsperada = (h, nubes = 1) => h > 6 && h < 18 ? 28000 * Math.sin((h - 6) / 12 * Math.PI) * nubes : 0;
+const LUX_POR_UMOL = 54; /* luz solar: 54 lx ≈ 1 µmol·m⁻²·s⁻¹ (Runkle, 2012) */
 
-const hist = [];
-(function seed() {
-  const n = 30 * 288; let ph = 5.85, ec = 1.02, lvl = 96, acc = 0, yest = 14.2, cloud = 1, lastDay = null;
+const registros = [];
+(function generarHistorial() {
+  const n = 30 * 288; let ph = 5.85, ec = 1.02, lvl = 96, acc = 0, yest = 14.2, nubes = 1, lastDay = null;
   for (let i = n; i > 0; i--) {
-    const t = sim.t - i * STEP, d = new Date(t), h = d.getHours() + d.getMinutes() / 60;
-    if (d.getDate() !== lastDay) { if (lastDay != null) yest = acc; acc = 0; lastDay = d.getDate(); cloud = .92 + Math.random() * .14; }
+    const t = simulador.t - i * PASO_HISTORIAL, d = new Date(t), h = d.getHours() + d.getMinutes() / 60;
+    if (d.getDate() !== lastDay) { if (lastDay != null) yest = acc; acc = 0; lastDay = d.getDate(); nubes = .92 + Math.random() * .14; }
     const wave = Math.sin((h - 9) / 24 * 2 * Math.PI);
-    const at = airAt(h) + noise(.35), lux = luxAt(h, cloud) * (1 + noise(.06));
-    acc += lux / PPFD_LUX * STEP / 1000 / 1e6;
-    const hum = 70 - 9 * wave + noise(1.4), wt = 17.5 + 0.45 * (at - 16) + noise(.1);
-    ph += 0.0035 + noise(.004); if (ph > 6.18) ph -= 0.24;
-    ec -= 0.0021 + noise(.001); if (ec < 0.81) ec += 0.13;
+    const at = tempAireEsperada(h) + ruido(.35), lux = luzEsperada(h, nubes) * (1 + ruido(.06));
+    acc += lux / LUX_POR_UMOL * PASO_HISTORIAL / 1000 / 1e6;
+    const hum = 70 - 9 * wave + ruido(1.4), wt = 17.5 + 0.45 * (at - 16) + ruido(.1);
+    ph += 0.0035 + ruido(.004); if (ph > 6.18) ph -= 0.24;
+    ec -= 0.0021 + ruido(.001); if (ec < 0.81) ec += 0.13;
     lvl -= 0.024; if (lvl < 30) lvl = 97;
-    hist.push({ t, lvl: Math.max(0, lvl), ec, ph, at, hum: Math.min(95, hum), wt, lux, dli: yest });
+    registros.push({ t, lvl: Math.max(0, lvl), ec, ph, at, hum: Math.min(95, hum), wt, lux, dli: yest });
   }
-  const last = hist[hist.length - 1];
-  sim.dliYest = yest; sim.day = new Date(sim.t).getDate();
-  sim.s = { lvl: 62, ec: 0.78, ph: 6.02, at: last.at, hum: last.hum, wt: last.wt, lux: last.lux, dli: acc };
+  const last = registros[registros.length - 1];
+  simulador.luzAyer = yest; simulador.diaActual = new Date(simulador.t).getDate();
+  simulador.s = { lvl: 62, ec: 0.78, ph: 6.02, at: last.at, hum: last.hum, wt: last.wt, lux: last.lux, dli: acc };
 })();
 
-function addEvent(kind, msg, who = "Sistema", ic = "info", t = sim.t) {
-  ui.events.unshift({ t, kind, msg, who, ic });
-  if (ui.events.length > 80) ui.events.length = 80;
+function agregarEvento(kind, msg, who = "Sistema", ic = "info", t = simulador.t) {
+  vista.eventos.unshift({ t, kind, msg, who, ic });
+  if (vista.eventos.length > 80) vista.eventos.length = 80;
 }
-addEvent("i", "Equipo conectado. Receta en uso: " + P().name, "Sistema", "info");
+agregarEvento("i", "Equipo conectado. Receta en uso: " + recetaActual().name, "Sistema", "info");
 
-function tick() {
-  if (!sim.wifi) { render(); return; }
-  const p = P(), R = sim.relays, s = sim.s, dt = 1000 * SPEED, prevT = sim.t;
-  sim.t += dt; const h = dt / 3600000, day = isDay(sim.t), hr = hourOf(sim.t);
-  if (new Date(sim.t).getDate() !== sim.day) {
-    sim.day = new Date(sim.t).getDate(); sim.dliYest = s.dli; s.dli = 0;
-    const ok = sim.dliYest >= p.dliMin && sim.dliYest <= p.dliMax;
-    addEvent(ok ? "i" : "w", `Luz del día cerrada: ${fmt(sim.dliYest)} mol/m² (${ok ? "en rango" : sim.dliYest < p.dliMin ? "baja" : "alta"})`, "Sensor de luz", "sun");
+function cicloSimulacion() {
+  if (!simulador.conWifi) { actualizarPantalla(); return; }
+  const p = recetaActual(), R = simulador.reles, s = simulador.s, dt = 1000 * VELOCIDAD, prevT = simulador.t;
+  simulador.t += dt; const h = dt / 3600000, day = esDeDia(simulador.t), hr = horaDe(simulador.t);
+  if (new Date(simulador.t).getDate() !== simulador.diaActual) {
+    simulador.diaActual = new Date(simulador.t).getDate(); simulador.luzAyer = s.dli; s.dli = 0;
+    const ok = simulador.luzAyer >= p.dliMin && simulador.luzAyer <= p.dliMax;
+    agregarEvento(ok ? "i" : "w", `Luz del día cerrada: ${formatoNum(simulador.luzAyer)} mol/m² (${ok ? "en rango" : simulador.luzAyer < p.dliMin ? "baja" : "alta"})`, "Sensor de luz", "sun");
   }
-  if (ui.auto) {
-    const pausa = day ? p.pausaDia : p.pausaNoche, lim = (R.riego ? p.riegoOn : pausa) * 1000;
-    if (sim.t - sim.cycleAt >= lim) { R.riego = !R.riego && s.lvl > 10; sim.cycleAt = sim.t; }
-    const mixing = sim.lastDose != null && sim.t - sim.lastDose < p.mezcla * 60000;
-    if (!mixing && !sim.dosing && s.lvl > 10) {
-      if (s.ec < p.ecMin) startDose("nut", "auto");
-      else if (s.ph > p.phMax) startDose("phdn", "auto");
-      else if (s.ph < p.phMin) startDose("phup", "auto");
+  if (vista.automatico) {
+    const pausa = day ? p.pausaDia : p.pausaNoche, lim = (R.riego ? p.riegoSeg : pausa) * 1000;
+    if (simulador.t - simulador.inicioCiclo >= lim) { R.riego = !R.riego && s.lvl > 10; simulador.inicioCiclo = simulador.t; }
+    const mixing = simulador.ultimaDosis != null && simulador.t - simulador.ultimaDosis < p.mezcla * 60000;
+    if (!mixing && !simulador.dosisEnCurso && s.lvl > 10) {
+      if (s.ec < p.ecMin) iniciarDosis("nut", "auto");
+      else if (s.ph > p.phMax) iniciarDosis("phdn", "auto");
+      else if (s.ph < p.phMin) iniciarDosis("phup", "auto");
     }
   }
-  if (s.lvl <= 10 && R.riego) { R.riego = false; addEvent("b", "Riego detenido: el depósito está casi vacío", "Protección", "shield"); }
-  if (sim.dosing && sim.t >= sim.dosing.until) finishDose();
-  sim.heat *= 1 - Math.min(1, h * .5);
-  const airT = airAt(hr) + sim.heat;
-  s.at += (airT - s.at) * Math.min(1, h * 1.5) + noise(.04);
+  if (s.lvl <= 10 && R.riego) { R.riego = false; agregarEvento("b", "Riego detenido: el depósito está casi vacío", "Protección", "shield"); }
+  if (simulador.dosisEnCurso && simulador.t >= simulador.dosisEnCurso.until) terminarDosis();
+  simulador.calorExtra *= 1 - Math.min(1, h * .5);
+  const airT = tempAireEsperada(hr) + simulador.calorExtra;
+  s.at += (airT - s.at) * Math.min(1, h * 1.5) + ruido(.04);
   const humT = 70 - 9 * Math.sin((hr - 9) / 24 * 2 * Math.PI) + (R.riego ? 2 : 0);
-  s.hum += (humT - s.hum) * Math.min(1, h * 2) + noise(.25);
-  s.wt += ((17.5 + 0.45 * (s.at - 16)) - s.wt) * Math.min(1, h * .6) + noise(.01);
-  s.lux = Math.max(0, luxAt(hr) * (1 + noise(.05)));
-  s.dli += s.lux / PPFD_LUX * (dt / 1000) / 1e6;
-  if (!sim.frostOn && s.at <= p.heladaMin) sim.frostOn = true; else if (sim.frostOn && s.at >= p.heladaMin + 1) sim.frostOn = false;
-  s.ph += 0.035 * h + noise(.002); s.ec -= 0.02 * h + noise(.001);
+  s.hum += (humT - s.hum) * Math.min(1, h * 2) + ruido(.25);
+  s.wt += ((17.5 + 0.45 * (s.at - 16)) - s.wt) * Math.min(1, h * .6) + ruido(.01);
+  s.lux = Math.max(0, luzEsperada(hr) * (1 + ruido(.05)));
+  s.dli += s.lux / LUX_POR_UMOL * (dt / 1000) / 1e6;
+  if (!simulador.heladaActiva && s.at <= p.heladaMin) simulador.heladaActiva = true; else if (simulador.heladaActiva && s.at >= p.heladaMin + 1) simulador.heladaActiva = false;
+  s.ph += 0.035 * h + ruido(.002); s.ec -= 0.02 * h + ruido(.001);
   s.lvl -= (R.riego ? 1.2 : 0.35) * h;
   s.hum = Math.min(99, Math.max(20, s.hum)); s.lvl = Math.max(0, Math.min(100, s.lvl));
-  if (Math.floor(sim.t / STEP) !== Math.floor(prevT / STEP)) hist.push({ t: sim.t, ...s, dli: sim.dliYest });
-  if (hist.length > 30 * 288 + 50) hist.shift();
-  ui.last = Date.now();
-  render();
+  if (Math.floor(simulador.t / PASO_HISTORIAL) !== Math.floor(prevT / PASO_HISTORIAL)) registros.push({ t: simulador.t, ...s, dli: simulador.luzAyer });
+  if (registros.length > 30 * 288 + 50) registros.shift();
+  simularTorres(h);
+  vista.ultimaLectura = Date.now();
+  actualizarPantalla();
 }
-const DOSES = { nut: { name: "nutrientes A y B (CE)" }, phup: { name: "pH+" }, phdn: { name: "pH−" } };
-function startDose(kind, who) {
-  const p = P(), secs = kind === "nut" ? p.doseEc : p.dosePh;
-  sim.dosing = { kind, until: sim.t + secs * 1000 * (kind === "nut" ? 8 : 4) };
-  addEvent("i", (kind === "nut" ? `Dosis de concentrado A y luego B (${fmt(secs, 0)} s cada uno)` : "Corrector para " + DOSES[kind].name + ` (${fmt(secs, 1)} s)`), who === "auto" ? "Automatización" : "Tú", who === "auto" ? "flask" : "user");
+const DOSIS = { nut: { name: "nutrientes A y B (CE)" }, phup: { name: "pH+" }, phdn: { name: "pH−" } };
+function iniciarDosis(kind, who) {
+  const p = recetaActual(), secs = kind === "nut" ? p.dosisCE : p.dosisPH;
+  simulador.dosisEnCurso = { kind, until: simulador.t + secs * 1000 * (kind === "nut" ? 8 : 4) };
+  agregarEvento("i", (kind === "nut" ? `Dosis de concentrado A y luego B (${formatoNum(secs, 0)} s cada uno)` : "Corrector para " + DOSIS[kind].name + ` (${formatoNum(secs, 1)} s)`), who === "auto" ? "Automatización" : "Tú", who === "auto" ? "flask" : "user");
 }
-function finishDose() {
-  const s = sim.s, k = sim.dosing.kind;
+function terminarDosis() {
+  const s = simulador.s, k = simulador.dosisEnCurso.kind;
   if (k === "nut") { s.ec += 0.12; s.ph -= 0.04; } else if (k === "phdn") s.ph -= 0.18; else s.ph += 0.18;
-  sim.dosing = null; sim.lastDose = sim.t;
+  simulador.dosisEnCurso = null; simulador.ultimaDosis = simulador.t;
 }
 
-/* ===== Variables: valor, rango ideal y estado (En rango / Bajo / Alto) con su efecto en la planta (informe, tabla 1.3) ===== */
-const st = (s, label, eff = "") => ({ s, label, eff });
-const VARS = [
+/* ===== Variables del cultivo: rango ideal y estado (En rango, Bajo, Alto) ===== */
+const estado = (s, label, eff = "") => ({ s, label, eff });
+const VARIABLES = [
   { k: "at", zone: "air", name: "Temperatura del aire", unit: "°C", d: 1, scale: () => [-5, 40],
-    eval(v, p) { if (v <= p.heladaMin) return st("bad", "Helada", "Riesgo de quemadura de hojas por helada"); if (v > p.aireMax) return st("warn", "Alto", "Estrés térmico: riesgo de espigado (bolting)"); if (v < p.aireMin) return st("warn", "Bajo", "La planta crece muy despacio"); return st("ok", "En rango"); },
+    eval(v, p) { if (v <= p.heladaMin) return estado("bad", "Helada", "Riesgo de quemadura de hojas por helada"); if (v > p.aireMax) return estado("warn", "Alto", "Estrés térmico: riesgo de espigado (bolting)"); if (v < p.aireMin) return estado("warn", "Bajo", "La planta crece muy despacio"); return estado("ok", "En rango"); },
     what: "Temperatura del aire junto a las torres, medida a la sombra dentro de un protector solar.", ideal: p => `${p.aireMin} a ${p.aireMax} °C`,
     does: p => `El cultivo está al aire libre, sin calefacción ni ventilador: el sistema avisa. Si el aire baja a ${p.heladaMin} °C lanza una alarma de helada.`, band: p => [p.aireMin, p.aireMax] },
   { k: "hum", zone: "air", name: "Humedad relativa", unit: "%", d: 0, scale: () => [0, 100],
-    eval(v, p) { if (v > p.humMax) return st("warn", "Alto", "Mayor riesgo de enfermedades fúngicas"); return st("ok", "En rango"); },
+    eval(v, p) { if (v > p.humMax) return estado("warn", "Alto", "Mayor riesgo de enfermedades fúngicas"); return estado("ok", "En rango"); },
     what: "Humedad relativa del aire junto a las torres.", ideal: p => `hasta ${p.humMax} %`,
     does: () => "Solo se vigila: si se mantiene alta muchas horas, revisa el follaje por hongos.", band: p => [0, p.humMax] },
   { k: "dli", zone: "air", name: "Luz diaria (DLI)", unit: "mol/m²", d: 1, scale: () => [0, 30],
-    val: () => sim.dliYest,
-    eval(v, p) { const hoy = `Hoy van ${fmt(sim.s.dli)} mol/m² · ahora ${fmt(sim.s.lux / 1000)} klx`;
-      if (v > p.dliMax) return st("warn", "Alto", "Más riesgo de quemadura de bordes (tipburn). " + hoy); if (v < p.dliMin) return st("warn", "Bajo", "El cultivo crecerá más despacio. " + hoy); return st("ok", "En rango", hoy); },
+    val: () => simulador.luzAyer,
+    eval(v, p) { const hoy = `Hoy van ${formatoNum(simulador.s.dli)} mol/m² · ahora ${formatoNum(simulador.s.lux / 1000)} klx`;
+      if (v > p.dliMax) return estado("warn", "Alto", "Más riesgo de quemadura de bordes (tipburn). " + hoy); if (v < p.dliMin) return estado("warn", "Bajo", "El cultivo crecerá más despacio. " + hoy); return estado("ok", "En rango", hoy); },
     what: "Luz útil para la fotosíntesis que recibieron las plantas ayer, bajo la malla raschel. El sensor BH1750 mide en lux y el sistema la acumula durante el día.", ideal: p => `${p.dliMin} a ${p.dliMax} mol/m² al día`,
     does: () => "No acciona equipos: al cerrar cada día compara la luz acumulada con el rango y avisa. Si hay exceso, revisa que la malla cubra todas las torres.", band: p => [p.dliMin, p.dliMax] },
   { k: "lvl", zone: "root", name: "Nivel del depósito", unit: "%", d: 0, scale: () => [0, 100],
-    eval(v) { if (v <= 10) return st("bad", "Muy bajo", "Nebulización detenida: la bomba no puede trabajar en seco"); if (v <= 25) return st("warn", "Bajo", "Rellena pronto el depósito"); return st("ok", "En rango"); },
+    eval(v) { if (v <= 10) return estado("bad", "Muy bajo", "Nebulización detenida: la bomba no puede trabajar en seco"); if (v <= 25) return estado("warn", "Bajo", "Rellena pronto el depósito"); return estado("ok", "En rango"); },
     what: "Cuánta solución nutritiva queda en el depósito.", ideal: () => "más de 25 %",
     does: () => "Si baja del 10 %, detiene el riego para proteger la bomba.", band: () => [25, 100] },
   { k: "ec", zone: "root", name: "Conductividad eléctrica (CE)", unit: "mS/cm", d: 2, scale: p => [0, Math.max(3, p.ecMax * 1.6)],
-    eval(v, p) { if (v > p.ecMax) return st("warn", "Alto", "Riesgo de quemadura de bordes (tipburn) por exceso de sales"); if (v < p.ecMin) return st("warn", "Bajo", v < p.ecMin * .75 ? "Déficit nutricional: revisa los concentrados A y B" : "Déficit nutricional; el sistema dosificará A y B"); return st("ok", "En rango"); },
-    what: "Concentración total de sales (nutrientes) disueltas en la solución.", ideal: p => `${fmt(p.ecMin)} a ${fmt(p.ecMax)} mS/cm`,
-    does: p => `Si está bajo, añade ${fmt(p.doseEc, 0)} s de concentrado A y luego ${fmt(p.doseEc, 0)} s de B, por separado para que no precipiten, y espera ${p.mezcla} min a que se mezclen. Si está alto, te pide añadir agua limpia.`, band: p => [p.ecMin, p.ecMax] },
+    eval(v, p) { if (v > p.ecMax) return estado("warn", "Alto", "Riesgo de quemadura de bordes (tipburn) por exceso de sales"); if (v < p.ecMin) return estado("warn", "Bajo", v < p.ecMin * .75 ? "Déficit nutricional: revisa los concentrados A y B" : "Déficit nutricional; el sistema dosificará A y B"); return estado("ok", "En rango"); },
+    what: "Concentración total de sales (nutrientes) disueltas en la solución.", ideal: p => `${formatoNum(p.ecMin)} a ${formatoNum(p.ecMax)} mS/cm`,
+    does: p => `Si está bajo, añade ${formatoNum(p.dosisCE, 0)} s de concentrado A y luego ${formatoNum(p.dosisCE, 0)} s de B, por separado para que no precipiten, y espera ${p.mezcla} min a que se mezclen. Si está alto, te pide añadir agua limpia.`, band: p => [p.ecMin, p.ecMax] },
   { k: "ph", zone: "root", name: "pH de la solución", unit: "", d: 2, scale: () => [4, 8],
-    eval(v, p) { if (v > p.phMax) return st("warn", "Alto", "Menor disponibilidad de Fe y Mn (riesgo de clorosis)"); if (v < p.phMin) return st("warn", "Bajo", "Menor disponibilidad de Ca y Mg"); return st("ok", "En rango"); },
-    what: "Determina la disponibilidad de los nutrientes para la raíz.", ideal: p => `${fmt(p.phMin)} a ${fmt(p.phMax)}`,
-    does: p => `Añade corrector para subir o bajar el pH (${fmt(p.dosePh)} s), siempre después de corregir los nutrientes.`, band: p => [p.phMin, p.phMax] },
+    eval(v, p) { if (v > p.phMax) return estado("warn", "Alto", "Menor disponibilidad de Fe y Mn (riesgo de clorosis)"); if (v < p.phMin) return estado("warn", "Bajo", "Menor disponibilidad de Ca y Mg"); return estado("ok", "En rango"); },
+    what: "Determina la disponibilidad de los nutrientes para la raíz.", ideal: p => `${formatoNum(p.phMin)} a ${formatoNum(p.phMax)}`,
+    does: p => `Añade corrector para subir o bajar el pH (${formatoNum(p.dosisPH)} s), siempre después de corregir los nutrientes.`, band: p => [p.phMin, p.phMax] },
   { k: "wt", zone: "root", name: "Temperatura de la solución", unit: "°C", d: 1, scale: () => [5, 35],
-    eval(v, p) { if (v > p.aguaMax) return st("warn", "Alto", "Menor oxígeno disuelto y riesgo de Pythium en raíces"); if (v < p.aguaMin) return st("warn", "Bajo", "Por debajo del rango recomendado: abriga el depósito"); return st("ok", "En rango"); },
+    eval(v, p) { if (v > p.aguaMax) return estado("warn", "Alto", "Menor oxígeno disuelto y riesgo de Pythium en raíces"); if (v < p.aguaMin) return estado("warn", "Bajo", "Por debajo del rango recomendado: abriga el depósito"); return estado("ok", "En rango"); },
     what: "Temperatura de la solución nutritiva que llega a la cámara de raíces.", ideal: p => `${p.aguaMin} a ${p.aguaMax} °C`,
     does: () => "No la controla directamente: te avisa para dar sombra o abrigo al depósito.", band: p => [p.aguaMin, p.aguaMax] },
 ];
-function bullet(v, val, p) {
+function barraRango(v, val, p) {
   const [a, b] = v.scale(p), [i0, i1] = v.band(p), W = 200, x = n => Math.max(0, Math.min(W, (n - a) / (b - a) * W));
   return `<svg class="bullet" viewBox="0 0 ${W} 16" preserveAspectRatio="none" aria-hidden="true"><rect class="track" x="0" y="4" width="${W}" height="8" rx="4"/>
     <rect class="ideal" x="${x(i0)}" y="4" width="${Math.max(2, x(i1) - x(i0))}" height="8" rx="3" vector-effect="non-scaling-stroke"/>
     <rect class="mark" x="${Math.min(W - 3, Math.max(0, x(val) - 1.5))}" y="0" width="3" height="16" rx="1.5"/></svg>`;
 }
-const V = k => VARS.find(v => v.k === k);
-const valOf = v => v.val ? v.val() : sim.s[v.k];
+const buscarVariable = k => VARIABLES.find(v => v.k === k);
+const valorDe = v => v.val ? v.val() : simulador.s[v.k];
 
 /* ===== Equipos ===== */
-function devState(k) {
-  const p = P(), R = sim.relays, s = sim.s, pausa = isDay(sim.t) ? p.pausaDia : p.pausaNoche;
-  const left = ((R.riego ? p.riegoOn : pausa) * 1000 - (sim.t - sim.cycleAt)) / 1000;
-  const mixLeft = sim.lastDose ? (p.mezcla * 60000 - (sim.t - sim.lastDose)) / 1000 : 0;
+function estadoEquipo(k) {
+  const p = recetaActual(), R = simulador.reles, s = simulador.s, pausa = esDeDia(simulador.t) ? p.pausaDia : p.pausaNoche;
+  const restante = ((R.riego ? p.riegoSeg : pausa) * 1000 - (simulador.t - simulador.inicioCiclo)) / 1000;
+  const mezclaRestante = simulador.ultimaDosis ? (p.mezcla * 60000 - (simulador.t - simulador.ultimaDosis)) / 1000 : 0;
   if (k === "riego") return { name: "Nebulización", ic: "drop", on: R.riego, s: s.lvl <= 10 ? "bad" : "ok",
-    d: s.lvl <= 10 ? "Detenida por nivel crítico" : R.riego ? "Nebulizando" : ui.auto ? `En pausa · ${dur(left)}` : "Apagada" };
-  return { name: "Dosificación", ic: "flask", on: !!sim.dosing, d: sim.dosing ? `Añadiendo ${DOSES[sim.dosing.kind].name}` : mixLeft > 0 ? `Mezclando · ${dur(mixLeft)}` : "En espera" };
+    d: s.lvl <= 10 ? "Detenida por nivel crítico" : R.riego ? "Nebulizando" : vista.automatico ? `En pausa · ${duracion(restante)}` : "Apagada" };
+  return { name: "Dosificación", ic: "flask", on: !!simulador.dosisEnCurso, d: simulador.dosisEnCurso ? `Añadiendo ${DOSIS[simulador.dosisEnCurso.kind].name}` : mezclaRestante > 0 ? `Mezclando · ${duracion(mezclaRestante)}` : "En espera" };
 }
-const DEVS = ["riego", "dosis"];
+const EQUIPOS = ["riego", "dosis"];
 
-/* ===== Avisos con acción (informe, 8.3) ===== */
-function alarms() {
-  const s = sim.s, p = P(), a = [];
-  if (!sim.wifi && Date.now() - ui.last > 35000) a.push({ key: "conn", lv: "bad", title: "Sin comunicación con el ESP32 (> 35 s)", act: "Verifica la alimentación eléctrica y la conexión WiFi del controlador." });
-  if (s.lvl <= 10) a.push({ key: "lvl2", lv: "bad", title: `Nivel del depósito crítico (${fmt(s.lvl, 0)} %)`, act: "Repón la solución nutritiva. La nebulización se detuvo para proteger la bomba." });
-  else if (s.lvl <= 25) a.push({ key: "lvl1", lv: "warn", title: `Nivel del depósito bajo (${fmt(s.lvl, 0)} %)`, act: "Programa la reposición de solución nutritiva." });
-  if (s.wt > p.aguaMax) a.push({ key: "wt", lv: "warn", title: `Temperatura de la solución alta (${fmt(s.wt)} °C)`, act: "Sombrea o enfría el depósito: baja el oxígeno disuelto y aumenta el riesgo de Pythium." });
-  else if (s.wt < p.aguaMin) a.push({ key: "wt", lv: "warn", title: `Temperatura de la solución baja (${fmt(s.wt)} °C)`, act: "Aísla o temperea el depósito." });
-  if (sim.frostOn) a.push({ key: "frost", lv: "bad", title: `Riesgo de helada (aire a ${fmt(s.at)} °C)`, act: "Cubre las torres con manta térmica agrícola y revisa las hojas al amanecer." });
-  else if (s.at < p.aireMin) a.push({ key: "at", lv: "warn", title: `Temperatura del aire baja (${fmt(s.at)} °C)`, act: `Vigila el pronóstico: si baja a ${p.heladaMin} °C hay riesgo de helada; ten lista la manta térmica.` });
-  if (s.at > p.aireMax) a.push({ key: "at", lv: "warn", title: `Temperatura del aire alta (${fmt(s.at)} °C)`, act: "Revisa que la malla raschel cubra todas las torres: riesgo de espigado." });
-  if (sim.dliYest > p.dliMax) a.push({ key: "dli", lv: "warn", title: `Luz diaria alta ayer (${fmt(sim.dliYest)} mol/m²)`, act: "Revisa que la malla raschel cubra todas las torres: el exceso de luz favorece el tipburn." });
-  else if (sim.dliYest < p.dliMin) a.push({ key: "dli", lv: "warn", title: `Luz diaria baja ayer (${fmt(sim.dliYest)} mol/m²)`, act: "La cosecha puede retrasarse. Si se repite muchos días, evalúa una malla de menor sombra o días nublados prolongados." });
-  if (s.ph > p.phMax + .5 || s.ph < p.phMin - .5) a.push({ key: "ph", lv: "warn", title: `pH fuera de consigna en más de 0,5 (${fmt(s.ph, 2)})`, act: "Verifica las reservas de pH+ y pH− y la calibración del sensor." });
-  if (s.ec > p.ecMax) a.push({ key: "ec", lv: "warn", title: `CE por encima de consigna (${fmt(s.ec, 2)} mS/cm)`, act: "Diluye la solución con agua limpia." });
-  else if (s.ec < p.ecMin * .75) a.push({ key: "ec", lv: "warn", title: `CE muy por debajo de consigna (${fmt(s.ec, 2)} mS/cm)`, act: "Verifica los frascos de concentrado A y B y sus bombas dosificadoras." });
+/* ===== Torres: humedad de la cámara de raíces (un sensor XY-MD01 por torre, bus RS485) =====
+   Cada torre se identifica por la dirección Modbus de su sensor: t5 = dirección 5.
+   Con niebla correcta la cámara está casi saturada; si baja de 85 % la niebla no llega
+   (boquilla tapada o ramal roto). Valor inicial a calibrar en campo. */
+const HUMEDAD_RAIZ_MIN = 85, TORRES_MAX = 12, PLANTAS_POR_TORRE = 40;
+function torresDeFabrica() { const t = {}; for (let d = 1; d <= TORRES_MAX; d++) t["t" + d] = { nombre: "Torre " + d, direccion: d, activa: true }; return t; }
+// Siempre las 12 torres de fábrica; de lo guardado solo se toma el nombre y si está activa
+function normalizarTorres(guardadas) {
+  const t = torresDeFabrica();
+  for (const id of Object.keys(t)) if (guardadas && guardadas[id]) { t[id].nombre = guardadas[id].nombre || t[id].nombre; t[id].activa = guardadas[id].activa !== false; }
+  return t;
+}
+let torres = normalizarTorres(almacen.get("torres-v1", null));
+let lecturasTorres = {};               // t5 -> { hum, temp } (en el sistema real llega del ESP32)
+const tapadas = new Set();             // demostración: torres con los nebulizadores tapados
+const idsTorres = () => Object.keys(torres).sort((a, b) => torres[a].direccion - torres[b].direccion);
+const torresActivas = () => idsTorres().filter(id => torres[id].activa);
+const guardarTorres = () => almacen.set("torres-v1", torres);
+// Si no hay niebla a propósito (depósito vacío o bomba apagada a mano), no es falla de la torre
+const nieblaDetenida = () => (simulador.s.lvl != null && simulador.s.lvl <= 10) || (!vista.automatico && !simulador.reles.riego);
+for (const id of torresActivas()) lecturasTorres[id] = { hum: 96 + ruido(2), temp: simulador.s.wt + .8 };
+
+function estadoTorre(id) {
+  const t = torres[id], l = lecturasTorres[id];
+  if (!t.activa) return { s: "off", label: "Desactivada", d: "No se vigila ni da alarmas" };
+  if (!l || l.hum == null) return { s: "warn", label: "Sin dato", d: "El sensor no responde" };
+  if (nieblaDetenida()) return { s: "warn", label: "Sin niebla", d: "El riego está detenido" };
+  if (l.hum < HUMEDAD_RAIZ_MIN) return { s: "bad", label: "Humedad baja", d: "Revisa sus 2 nebulizadores" };
+  return { s: "ok", label: "Niebla correcta", d: "" };
+}
+
+function simularTorres(h) {
+  const s = simulador.s, riego = simulador.reles.riego;
+  for (const id of torresActivas()) {
+    const l = lecturasTorres[id] || (lecturasTorres[id] = { hum: 95, temp: s.wt + .8 });
+    const sinNiebla = tapadas.has(id) || nieblaDetenida();
+    const meta = sinNiebla ? Math.min(s.hum + 6, 80) : riego ? 99 : 95.5;
+    l.hum = Math.max(20, Math.min(100, l.hum + (meta - l.hum) * Math.min(1, h * 20) + ruido(.3)));
+    const metaT = sinNiebla ? s.at : s.wt + .8;
+    l.temp += (metaT - l.temp) * Math.min(1, h * 10) + ruido(.03);
+  }
+}
+
+function alarmasTorres() {
+  if (nieblaDetenida()) return [];
+  const act = torresActivas(), a = [];
+  const bajas = act.filter(id => estadoTorre(id).s === "bad"), mudas = act.filter(id => estadoTorre(id).label === "Sin dato");
+  if (act.length >= 3 && bajas.length * 2 >= act.length)
+    a.push({ key: "torres", lv: "bad", title: `${bajas.length} de ${act.length} torres con humedad de raíces baja`, act: "La falla es común a todas: revisa la bomba, el filtro de anillos y la manguera principal antes que las boquillas." });
+  else for (const id of bajas)
+    a.push({ key: "torre-" + id, lv: "bad", title: `${escaparHtml(torres[id].nombre)}: humedad de raíces baja (${formatoNum(lecturasTorres[id].hum, 0)} %)`, act: "Revisa sus 2 nebulizadores (boquilla tapada por sales) y su ramal de 16 mm. Limpia o cambia la boquilla." });
+  for (const id of mudas)
+    a.push({ key: "muda-" + id, lv: "warn", title: `${escaparHtml(torres[id].nombre)}: el sensor de humedad no responde`, act: "Revisa el cable RS485 y la alimentación del sensor. Si la torre ya no se usa, desactívala en Torres." });
   return a;
 }
 
-/* ===== Esquema del módulo por zonas ===== */
-function worst(list) { return list.includes("bad") ? "bad" : list.includes("warn") ? "warn" : "ok"; }
-function renderPlant() {
-  const p = P(), s = sim.s, R = sim.relays;
-  const zAir = worst(VARS.filter(v => v.zone === "air").map(v => v.eval(valOf(v), p).s));
-  const zTank = worst(["lvl", "ec", "ph", "wt"].map(k => V(k).eval(s[k], p).s));
-  const zRoot = s.lvl <= 10 ? "bad" : "ok";
+function textoResumenTorres() {
+  const act = torresActivas(), ok = act.filter(id => estadoTorre(id).s === "ok").length, ret = idsTorres().length - act.length;
+  return `${ok} de ${act.length} torres con niebla correcta` + (ret ? ` · ${ret} desactivada${ret > 1 ? "s" : ""}` : "");
+}
+function pintarResumenTorres() {
+  const act = torresActivas().length;
+  $("eyebrowCultivo").textContent = `Cultivo actual · ${act} torres aeropónicas al aire libre · ${act * PLANTAS_POR_TORRE} plantas`;
+  $("torresTexto").textContent = textoResumenTorres();
+  $("torresMini").innerHTML = idsTorres().map(id => { const e = estadoTorre(id), t = torres[id];
+    return `<button type="button" class="mini" data-torre="${id}" data-s="${e.s}" aria-label="${escaparHtml(t.nombre)}: ${e.label}">${e.s === "off" ? ICONOS.close : ICONOS[e.s]}${t.direccion}</button>`; }).join("");
+}
+function mosaicoTorre(id) {
+  const t = torres[id], l = lecturasTorres[id] || {}, e = estadoTorre(id);
+  return `<button type="button" class="tile meas" data-torre="${id}" data-s="${e.s}" aria-label="${escaparHtml(t.nombre)}: ${t.activa ? formatoNum(l.hum, 0) + " %, " : ""}${e.label}. Ver detalle">
+    <span class="nm">${escaparHtml(t.nombre)}</span><span class="chev">${ICONOS.chev}</span>
+    <span class="num">${t.activa ? formatoNum(l.hum, 0) : "–"}<small>${t.activa ? "%" : ""}</small></span>
+    <span class="state">${e.s === "off" ? ICONOS.close : ICONOS[e.s]}${e.label}</span>
+    <span class="ideal">${t.activa && l.temp != null ? `Cámara a ${formatoNum(l.temp)} °C · ` : ""}sensor ${t.direccion}</span>${e.d ? `<span class="eff">${e.d}</span>` : ""}</button>`;
+}
+function mostrarTorres() {
+  const act = torresActivas();
+  $("torresTabTexto").textContent = textoResumenTorres() + ` · ${act.length * PLANTAS_POR_TORRE} plantas`;
+  // Todas las torres en su lugar; las desactivadas se marcan en rojo, no se mueven
+  $("listaTorres").innerHTML = idsTorres().map(mosaicoTorre).join("") || `<p class="hint">No hay torres registradas.</p>`;
+}
+
+const BARRA_HUMEDAD = { scale: () => [0, 100], band: () => [HUMEDAD_RAIZ_MIN, 100] };
+function panelTorre(kind, id) {
+  const confirmar = (texto, c, boton) => `<div class="confirm">${texto}<div class="btns"><button type="button" class="btn primary" data-c="${c}">${boton}</button><button type="button" class="btn" data-c="no">Cancelar</button></div></div>`;
+  const t = torres[id];
+  if (!t) return ["Torre", `<p class="hint">Esta torre ya no está en la lista.</p>`];
+  const l = lecturasTorres[id] || {}, e = estadoTorre(id), nombre = escaparHtml(t.nombre);
+  let c = `<div class="meas" data-s="${e.s}" style="display:grid;gap:6px"><span class="num">${t.activa ? formatoNum(l.hum, 0) : "–"}<small>${t.activa ? "% de humedad" : ""}</small></span>${t.activa && l.hum != null ? barraRango(BARRA_HUMEDAD, l.hum) : ""}<span class="state">${e.s === "off" ? "" : ICONOS[e.s]}${e.label}</span><span class="ideal">Ideal: ${HUMEDAD_RAIZ_MIN} % o más</span>${e.d ? `<span class="eff">${e.d}</span>` : ""}</div>
+    <dl class="kv"><div><dt>Qué se mide</dt><dd>Humedad dentro del tubo, donde cuelgan las raíces. Con niebla correcta la cámara está casi saturada.</dd></div>
+    <div><dt>Datos de la torre</dt><dd>2 nebulizadores de 7 L/h (arriba y abajo) · ${PLANTAS_POR_TORRE} plantas · sensor XY-MD01 con dirección ${t.direccion}${t.activa && l.temp != null ? ` · cámara a ${formatoNum(l.temp)} °C` : ""}</dd></div>
+    <div><dt>Qué hace el sistema</dt><dd>Lee el sensor cada 12 s. Si la humedad se queda bajo ${HUMEDAD_RAIZ_MIN} % durante 3 min con el riego funcionando, registra una alarma para revisar sus nebulizadores. Si baja la mitad de las torres a la vez, avisa de una falla en la bomba, el filtro o la manguera principal.</dd></div></dl>`;
+  const cp = vista.confirmacionPanel;
+  if (!puedeOperar()) c += `<p class="hint">Tu perfil es de solo lectura. Para activar o desactivar una torre, avisa al administrador.</p>`;
+  else if (cp === "nombre") c += `<label class="field" for="trNombre">Nuevo nombre<input id="trNombre" maxlength="20" value="${nombre}"></label><div class="btns"><button type="button" class="btn primary" data-c="torre-nombre-ok">Guardar nombre</button><button type="button" class="btn" data-c="no">Cancelar</button></div>`;
+  else if (cp === "desactivar") c += confirmar(`¿Desactivar ${nombre}? Dejará de vigilarse y no dará alarmas. Cierra la llave de paso de su ramal para no perder solución. El riego y las demás torres siguen igual.`, "torre-desactivar-ok", "Sí, desactivar");
+  else c += `<div class="label">Administrar torre</div><div class="btns">` + (t.activa
+      ? `<button type="button" class="btn danger" data-c="torre-desactivar">Desactivar torre</button>`
+      : `<button type="button" class="btn primary" data-c="torre-activar">Activar torre</button>`)
+    + `<button type="button" class="btn" data-c="torre-nombre">Cambiar nombre</button></div>`;
+  return [t.nombre, c];
+}
+
+// Cambios del administrador: en el sistema real van a /aeroponia/torres y el ESP32 los lee cada 30 s
+function guardarTorre(id, datos, texto) {
+  if (!puedeOperar()) return;
+  vista.confirmacionPanel = null;
+  if (modoReal) {
+    const ref = raiz.child("torres/" + id);
+    ref.update(datos)
+      .then(() => mostrarMensaje("Listo: " + texto + ". El ESP32 lo aplica en menos de 30 s."))
+      .catch(() => mostrarMensaje("No se pudo guardar. Revisa tu conexión o tus permisos."));
+  } else {
+    torres[id] = { ...torres[id], ...datos };
+    if (datos && datos.activa && !lecturasTorres[id]) lecturasTorres[id] = { hum: 95, temp: simulador.s.wt + .8 };
+    if (datos && datos.activa === false) tapadas.delete(id);
+    guardarTorres(); agregarEvento("i", texto[0].toUpperCase() + texto.slice(1), "Tú", "user");
+    mostrarMensaje("Listo: " + texto);
+  }
+  if (vista.panel) mostrarPanel();
+  actualizarPantalla();
+}
+function accionTorre(c) {
+  const p = vista.panel, id = p && p.key, t = id && torres[id];
+  if (!t) return;
+  if (c === "torre-desactivar") { vista.confirmacionPanel = "desactivar"; return mostrarPanel(); }
+  if (c === "torre-nombre") { vista.confirmacionPanel = "nombre"; mostrarPanel(); return $("trNombre")?.focus(); }
+  if (c === "torre-desactivar-ok") return guardarTorre(id, { activa: false }, `${t.nombre} desactivada: ya no se vigila`);
+  if (c === "torre-activar") return guardarTorre(id, { activa: true }, `${t.nombre} activada de nuevo`);
+  if (c === "torre-nombre-ok") {
+    const nombre = $("trNombre").value.trim();
+    if (!nombre || nombre === t.nombre) { vista.confirmacionPanel = null; return mostrarPanel(); }
+    return guardarTorre(id, { nombre }, `${t.nombre} ahora se llama ${nombre}`);
+  }
+}
+
+/* ===== Alarmas y qué debe hacer el técnico ===== */
+function calcularAlarmas() {
+  const s = simulador.s, p = recetaActual(), a = [];
+  if (!simulador.conWifi && Date.now() - vista.ultimaLectura > 35000) a.push({ key: "conn", lv: "bad", title: "Sin comunicación con el ESP32 (> 35 s)", act: "Verifica la alimentación eléctrica y la conexión WiFi del controlador." });
+  if (s.lvl == null) return a;
+  if (s.lvl <= 10) a.push({ key: "lvl2", lv: "bad", title: `Nivel del depósito crítico (${formatoNum(s.lvl, 0)} %)`, act: "Repón la solución nutritiva. La nebulización se detuvo para proteger la bomba." });
+  else if (s.lvl <= 25) a.push({ key: "lvl1", lv: "warn", title: `Nivel del depósito bajo (${formatoNum(s.lvl, 0)} %)`, act: "Programa la reposición de solución nutritiva." });
+  if (s.wt > p.aguaMax) a.push({ key: "wt", lv: "warn", title: `Temperatura de la solución alta (${formatoNum(s.wt)} °C)`, act: "Sombrea o enfría el depósito: baja el oxígeno disuelto y aumenta el riesgo de Pythium." });
+  else if (s.wt < p.aguaMin) a.push({ key: "wt", lv: "warn", title: `Temperatura de la solución baja (${formatoNum(s.wt)} °C)`, act: "Aísla o temperea el depósito." });
+  if (simulador.heladaActiva) a.push({ key: "frost", lv: "bad", title: `Riesgo de helada (aire a ${formatoNum(s.at)} °C)`, act: "Cubre las torres con manta térmica agrícola y revisa las hojas al amanecer." });
+  else if (s.at < p.aireMin) a.push({ key: "at", lv: "warn", title: `Temperatura del aire baja (${formatoNum(s.at)} °C)`, act: `Vigila el pronóstico: si baja a ${p.heladaMin} °C hay riesgo de helada; ten lista la manta térmica.` });
+  if (s.at > p.aireMax) a.push({ key: "at", lv: "warn", title: `Temperatura del aire alta (${formatoNum(s.at)} °C)`, act: "Revisa que la malla raschel cubra todas las torres: riesgo de espigado." });
+  if (simulador.luzAyer > p.dliMax) a.push({ key: "dli", lv: "warn", title: `Luz diaria alta ayer (${formatoNum(simulador.luzAyer)} mol/m²)`, act: "Revisa que la malla raschel cubra todas las torres: el exceso de luz favorece el tipburn." });
+  else if (simulador.luzAyer < p.dliMin) a.push({ key: "dli", lv: "warn", title: `Luz diaria baja ayer (${formatoNum(simulador.luzAyer)} mol/m²)`, act: "La cosecha puede retrasarse. Si se repite muchos días, evalúa una malla de menor sombra o días nublados prolongados." });
+  if (s.ph > p.phMax + .5 || s.ph < p.phMin - .5) a.push({ key: "ph", lv: "warn", title: `pH fuera de consigna en más de 0,5 (${formatoNum(s.ph, 2)})`, act: "Verifica las reservas de pH+ y pH− y la calibración del sensor." });
+  if (s.ec > p.ecMax) a.push({ key: "ec", lv: "warn", title: `CE por encima de consigna (${formatoNum(s.ec, 2)} mS/cm)`, act: "Diluye la solución con agua limpia." });
+  else if (s.ec < p.ecMin * .75) a.push({ key: "ec", lv: "warn", title: `CE muy por debajo de consigna (${formatoNum(s.ec, 2)} mS/cm)`, act: "Verifica los frascos de concentrado A y B y sus bombas dosificadoras." });
+  a.push(...alarmasTorres());
+  return a;
+}
+
+/* ===== Dibujo de la torre por zonas ===== */
+function peorEstado(list) { return list.includes("bad") ? "bad" : list.includes("warn") ? "warn" : "ok"; }
+function dibujarTorre() {
+  const p = recetaActual(), s = simulador.s, R = simulador.reles;
+  const zonaAire = peorEstado(VARIABLES.filter(v => v.zone === "air" && valorDe(v) != null).map(v => v.eval(valorDe(v), p).s));
+  const zonaDeposito = peorEstado(["lvl", "ec", "ph", "wt"].filter(k => s[k] != null).map(k => buscarVariable(k).eval(s[k], p).s));
+  const torresMal = torresActivas().filter(id => estadoTorre(id).s === "bad").length;
+  const zonaRaiz = s.lvl <= 10 || torresMal ? "bad" : "ok";
   const lvl = Math.max(0, Math.min(100, s.lvl)), top = 170, bot = 204, wy = top + (bot - top) * (1 - lvl / 100);
-  const ports = [[40, -1], [64, 1], [88, -1], [112, 1], [136, -1], [160, 1]];
-  const plant = (y, d) => { const x = 150 + d * 30; return `<g transform="translate(${x} ${y})"><ellipse cx="${d * 6}" cy="2" rx="17" ry="9" fill="var(--leaf-2)"/><ellipse cx="${d * 12}" cy="-4" rx="11" ry="8" fill="var(--leaf)"/><ellipse cx="0" cy="-6" rx="10" ry="7" fill="var(--leaf)"/><path d="M${-d * 2} 0 l${d * 14} -6" stroke="var(--leaf-2)" stroke-width="1.4" stroke-linecap="round"/></g>`; };
-  const port = (y, d) => `<path d="M${150 + d * 14} ${y + 6} l${d * 12} -10 v8 l${-d * 12} 10z" fill="var(--off)"/>`;
-  const roots = (y, d) => `<path d="M${150 + d * 10} ${y + 6} q${-d * 6} 6 ${-d * 8} 14 M${150 + d * 8} ${y + 8} q${-d * 2} 8 ${-d * 4} 16" stroke="var(--root)" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
-  let mist = ""; for (let i = 0; i < 16; i++) { const x = 140 + (i * 7) % 20, y = 34 + (i * 29) % 132; mist += `<circle cx="${x}" cy="${y}" r="${1.3 + (i % 3) * .5}" style="animation-delay:${(i % 6) * .25}s"/>`; }
+  const puertos = [[40, -1], [64, 1], [88, -1], [112, 1], [136, -1], [160, 1]];
+  const planta = (y, d) => { const x = 150 + d * 30; return `<g transform="translate(${x} ${y})"><ellipse cx="${d * 6}" cy="2" rx="17" ry="9" fill="var(--leaf-2)"/><ellipse cx="${d * 12}" cy="-4" rx="11" ry="8" fill="var(--leaf)"/><ellipse cx="0" cy="-6" rx="10" ry="7" fill="var(--leaf)"/><path d="M${-d * 2} 0 l${d * 14} -6" stroke="var(--leaf-2)" stroke-width="1.4" stroke-linecap="round"/></g>`; };
+  const puerto = (y, d) => `<path d="M${150 + d * 14} ${y + 6} l${d * 12} -10 v8 l${-d * 12} 10z" fill="var(--off)"/>`;
+  const raices = (y, d) => `<path d="M${150 + d * 10} ${y + 6} q${-d * 6} 6 ${-d * 8} 14 M${150 + d * 8} ${y + 8} q${-d * 2} 8 ${-d * 4} 16" stroke="var(--root)" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  let niebla = ""; for (let i = 0; i < 16; i++) { const x = 140 + (i * 7) % 20, y = 34 + (i * 29) % 132; niebla += `<circle cx="${x}" cy="${y}" r="${1.3 + (i % 3) * .5}" style="animation-delay:${(i % 6) * .25}s"/>`; }
   $("plantSvg").innerHTML = `
     <g transform="translate(46 30)">${s.lux > 0 ? `<circle r="${8 + Math.min(1, s.lux / 28000) * 4}" fill="#f2c94c"/>` : `<path d="M4 -9 a9 9 0 1 0 6 13 a7 7 0 0 1 -6 -13z" fill="var(--off)"/>`}</g>
     <path d="M70 7 H230" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
     <path d="M70 7 V14 M230 7 V14" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
     <rect x="136" y="22" width="28" height="150" rx="6" fill="var(--chamber)" stroke="var(--muted)" stroke-width="1.5"/>
     <rect x="132" y="16" width="36" height="9" rx="3" fill="var(--muted)"/>
-    ${ports.map(([y, d]) => roots(y, d)).join("")}
-    <g class="mist ${R.riego ? "on" : "off"}">${mist}</g>
-    ${ports.map(([y, d]) => port(y, d) + plant(y, d)).join("")}
+    ${puertos.map(([y, d]) => raices(y, d)).join("")}
+    <g class="mist ${R.riego ? "on" : "off"}">${niebla}</g>
+    ${puertos.map(([y, d]) => puerto(y, d) + planta(y, d)).join("")}
     <rect x="96" y="${top}" width="108" height="${bot - top}" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
     <rect x="98" y="${Math.max(top + 2, wy)}" width="104" height="${Math.max(0, bot - 2 - Math.max(top + 2, wy))}" rx="6" fill="var(--water)"/>
     <path d="M200 192 h16 v-180 h-60 v6" stroke="var(--muted)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="236" y="11" font-size="9" fill="var(--muted)">malla 65 %</text>`;
-  const icon = z => IC[z];
-  const riego = s.lvl <= 10 ? "Nebulización detenida" : R.riego ? "Nebulizando" : "Nebulización en pausa";
+  const icon = z => ICONOS[z];
+  const riego = s.lvl <= 10 ? "Nebulización detenida" : torresMal ? `${torresMal} torre${torresMal > 1 ? "s" : ""} con poca niebla` : R.riego ? "Nebulizando" : "Nebulización en pausa";
   $("zones").innerHTML = [
-    ["air", "var(--leaf)", "Zona foliar", zAir, zAir === "ok" ? "En rango" : "Revisar"],
-    ["root", "var(--root)", "Zona radicular", zRoot, riego],
-    ["tank", "var(--water)", "Depósito", zTank, `${fmt(s.lvl, 0)} % · ${zTank === "ok" ? "en rango" : zTank === "bad" ? "grave" : "revisar"}`],
+    ["air", "var(--leaf)", "Zona foliar", zonaAire, zonaAire === "ok" ? "En rango" : "Revisar"],
+    ["root", "var(--root)", "Zona radicular", zonaRaiz, riego],
+    ["tank", "var(--water)", "Depósito", zonaDeposito, `${formatoNum(s.lvl, 0)} % · ${zonaDeposito === "ok" ? "en rango" : zonaDeposito === "bad" ? "grave" : "revisar"}`],
   ].map(([id, c, n, z, t]) => `<div class="zone" data-s="${z}"><i style="background:${c}"></i><div><b>${n}</b><span class="st">${icon(z)}${t}</span></div></div>`).join("");
 }
-function sowDays() {
-  if (!sowDate) { const d = new Date(sim.t - 18 * 864e5); sowDate = d.toISOString().slice(0, 10); }
-  return Math.max(0, Math.floor((sim.t - new Date(sowDate + "T00:00").getTime()) / 864e5));
+function diasDeCultivo() {
+  if (!fechaSiembra) { const d = new Date(simulador.t - 18 * 864e5); fechaSiembra = d.toISOString().slice(0, 10); }
+  return Math.max(0, Math.floor((simulador.t - new Date(fechaSiembra + "T00:00").getTime()) / 864e5));
 }
 
-/* ===== Render ===== */
-function render() {
-  const p = P(), s = sim.s, al = alarms();
-  const keys = new Set(al.map(x => x.key + x.lv));
-  for (const x of al) if (!ui.alertKeys.has(x.key + x.lv)) addEvent(x.lv === "bad" ? "b" : "w", x.title, "Aviso", x.lv);
-  ui.alertKeys = keys;
+/* ===== Pintar la pantalla de Monitoreo ===== */
+function actualizarPantalla() {
+  const p = recetaActual(), s = simulador.s, alarmas = calcularAlarmas();
+  const claves = new Set(alarmas.map(x => x.key + x.lv));
+  for (const x of alarmas) if (!vista.clavesAlarmas.has(x.key + x.lv)) agregarEvento(x.lv === "bad" ? "b" : "w", x.title, "Aviso", x.lv);
+  vista.clavesAlarmas = claves;
 
-  const since = Math.round((Date.now() - ui.last) / 1000), conn = $("conn");
-  if (sim.wifi) { conn.dataset.s = "ok"; $("connText").innerHTML = `En línea<span class="ctime"> · ${hhmm(sim.t)}</span>`; }
-  else if (since < 35) { conn.dataset.s = "wait"; $("connText").textContent = `Sin datos hace ${since} s`; }
-  else { conn.dataset.s = "lost"; $("connText").textContent = "Sin conexión"; }
+  const segundos = Math.round((Date.now() - vista.ultimaLectura) / 1000), conexion = $("conn");
+  if (simulador.conWifi) { conexion.dataset.s = "ok"; $("connText").innerHTML = `En línea<span class="ctime"> · ${horaMin(simulador.t)}</span>`; }
+  else if (segundos < 35) { conexion.dataset.s = "wait"; $("connText").textContent = `Sin datos hace ${segundos} s`; }
+  else { conexion.dataset.s = "lost"; $("connText").textContent = "Sin conexión"; }
   $("profileLine").textContent = "Receta: " + p.name;
 
-  const bad = al.filter(x => x.lv === "bad").length, warn = al.length - bad, stt = bad ? "bad" : warn ? "warn" : "ok";
-  $("summary").dataset.s = stt; $("sumIcon").innerHTML = IC[stt];
-  $("sumTitle").textContent = bad ? (bad === 1 ? "1 alarma crítica activa" : `${bad} alarmas críticas activas`) + (warn ? ` · ${warn} advertencia${warn > 1 ? "s" : ""}` : "") : warn ? (warn === 1 ? "1 advertencia activa" : `${warn} advertencias activas`) : "Todas las variables dentro de consigna";
-  $("sumSub").textContent = (sim.wifi ? `Última lectura hace ${Math.min(since, 9)} s` : "Mostrando la última lectura recibida") + ` · ${isDay(sim.t) ? "de día" : "de noche"} · ${ui.auto ? "modo automático" : "modo manual"}`;
-  $("alerts").innerHTML = al.map(x => `<div class="alert ${x.lv === "bad" ? "bad" : ""}" role="${x.lv === "bad" ? "alert" : "note"}"><span class="ic">${IC[x.lv]}</span><span class="lv">${x.lv === "bad" ? "ALARMA CRÍTICA" : "ADVERTENCIA"}</span><b>${x.title}</b><span>${x.act}</span></div>`).join("");
+  const graves = alarmas.filter(x => x.lv === "bad").length, avisos = alarmas.length - graves, estadoGeneral = graves ? "bad" : avisos ? "warn" : "ok";
+  $("summary").dataset.s = estadoGeneral; $("sumIcon").innerHTML = ICONOS[estadoGeneral];
+  $("sumTitle").textContent = graves ? (graves === 1 ? "1 alarma crítica activa" : `${graves} alarmas críticas activas`) + (avisos ? ` · ${avisos} advertencia${avisos > 1 ? "s" : ""}` : "") : avisos ? (avisos === 1 ? "1 advertencia activa" : `${avisos} advertencias activas`) : "Todas las variables dentro de consigna";
+  $("sumSub").textContent = (simulador.conWifi ? `Última lectura hace ${Math.min(segundos, 9)} s` : "Mostrando la última lectura recibida") + ` · ${esDeDia(simulador.t) ? "de día" : "de noche"} · ${vista.automatico ? "modo automático" : "modo manual"}`;
+  $("alerts").innerHTML = alarmas.map(x => `<div class="alert ${x.lv === "bad" ? "bad" : ""}" role="${x.lv === "bad" ? "alert" : "note"}"><span class="ic">${ICONOS[x.lv]}</span><span class="lv">${x.lv === "bad" ? "ALARMA CRÍTICA" : "ADVERTENCIA"}</span><b>${x.title}</b><span>${x.act}</span></div>`).join("");
   $("cropName").textContent = p.name;
-  const days = sowDays();
-  $("cropMeta").textContent = `Día ${days} desde la siembra · consigna: pH ${fmt(p.phMin)}–${fmt(p.phMax)} · CE ${fmt(p.ecMin)}–${fmt(p.ecMax)} mS/cm`;
-  const tile = v => { const val = valOf(v), e = v.eval(val, p);
-    return `<button type="button" class="tile meas" data-var="${v.k}" data-s="${e.s}" aria-label="${v.name}: ${fmt(val, v.d)} ${v.unit}, ${e.label}. Ideal ${v.ideal(p)}. Ver detalle">
-      <span class="nm">${v.name}</span><span class="chev">${IC.chev}</span>
-      <span class="num">${fmt(val, v.d)}<small>${v.unit}</small></span>${bullet(v, val, p)}
-      <span class="state">${IC[e.s]}${e.label}</span><span class="ideal">Ideal: ${v.ideal(p)}</span>${e.eff ? `<span class="eff">${e.eff}</span>` : ""}</button>`; };
-  $("varsAir").innerHTML = VARS.filter(v => v.zone === "air").map(tile).join("");
-  $("varsRoot").innerHTML = VARS.filter(v => v.zone === "root").map(tile).join("");
-  renderPlant();
-  $("devs").innerHTML = DEVS.map(k => { const d = devState(k);
+  const dias = diasDeCultivo();
+  $("cropMeta").textContent = `Día ${dias} desde la siembra · consigna: pH ${formatoNum(p.phMin)}–${formatoNum(p.phMax)} · CE ${formatoNum(p.ecMin)}–${formatoNum(p.ecMax)} mS/cm`;
+  const mosaico = v => { const val = valorDe(v), e = val == null ? estado("warn", "Sin dato", "El sensor no está enviando lecturas") : v.eval(val, p);
+    return `<button type="button" class="tile meas" data-var="${v.k}" data-s="${e.s}" aria-label="${v.name}: ${formatoNum(val, v.d)} ${v.unit}, ${e.label}. Ideal ${v.ideal(p)}. Ver detalle">
+      <span class="nm">${v.name}</span><span class="chev">${ICONOS.chev}</span>
+      <span class="num">${formatoNum(val, v.d)}<small>${v.unit}</small></span>${barraRango(v, val, p)}
+      <span class="state">${ICONOS[e.s]}${e.label}</span><span class="ideal">Ideal: ${v.ideal(p)}</span>${e.eff ? `<span class="eff">${e.eff}</span>` : ""}</button>`; };
+  $("varsAir").innerHTML = VARIABLES.filter(v => v.zone === "air").map(mosaico).join("");
+  $("varsRoot").innerHTML = VARIABLES.filter(v => v.zone === "root").map(mosaico).join("");
+  dibujarTorre();
+  $("devs").innerHTML = EQUIPOS.map(k => { const d = estadoEquipo(k);
     return `<button type="button" class="tile dev" data-dev="${k}" data-on="${d.on}" data-s="${d.s || "ok"}" aria-label="${d.name}: ${d.d}. Abrir controles">
-      <span class="ic">${IC[d.s === "bad" ? "bad" : d.ic]}</span><span><span class="t">${d.name}</span><br><span class="d">${d.d}</span></span></button>`; }).join("");
-  $("modeLine").textContent = ui.auto ? "Modo automático" : "Modo manual";
+      <span class="ic">${ICONOS[d.s === "bad" ? "bad" : d.ic]}</span><span><span class="t">${d.name}</span><br><span class="d">${d.d}</span></span></button>`; }).join("");
+  $("modeLine").textContent = vista.automatico ? "Modo automático" : "Modo manual";
+  pintarResumenTorres();
+  if (vista.pestana === "torres") mostrarTorres();
 
-  if (ui.tab === "historial") renderAct();
-  if (ui.tab === "control") renderAuto(false);
-  if (ui.sheet) renderSheet();
+  if (vista.pestana === "historial") mostrarHistorial();
+  if (vista.pestana === "control") mostrarControl(false);
+  if (vista.panel && vista.confirmacionPanel !== "nombre") mostrarPanel();
 }
 
-/* ===== Hoja inferior: detalle de variable o controles de un equipo ===== */
-let lastFocus;
-function openSheet(kind, key) { lastFocus = document.activeElement; ui.sheet = { kind, key }; ui.sheetConfirm = null; $("sheetHost").innerHTML = ""; renderSheet(); $("sheetClose")?.focus(); }
-function closeSheet() { ui.sheet = null; $("sheetHost").innerHTML = ""; lastFocus?.focus(); }
-function sheetFrame(title, body) {
+/* ===== Panel de detalle de una variable o de un equipo ===== */
+let ultimoFoco;
+function abrirPanel(kind, key) { ultimoFoco = document.activeElement; vista.panel = { kind, key }; vista.confirmacionPanel = null; $("sheetHost").innerHTML = ""; mostrarPanel(); $("sheetClose")?.focus(); }
+function cerrarPanel() { vista.panel = null; $("sheetHost").innerHTML = ""; ultimoFoco?.focus(); }
+function marcoPanel(titulo, contenido) {
   return `<div class="sheet-bg" data-bg="1"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="grab"></div>
-    <div class="hd"><h2 id="sheetTitle">${title}</h2><button type="button" class="icon-btn" id="sheetClose" data-close aria-label="Cerrar" style="background:var(--surface-2)">${IC.close}</button></div>
-    <div id="sheetBody" style="display:grid;gap:14px">${body}</div></div></div>`;
+    <div class="hd"><h2 id="sheetTitle">${titulo}</h2><button type="button" class="icon-btn" id="sheetClose" data-close aria-label="Cerrar" style="background:var(--surface-2)">${ICONOS.close}</button></div>
+    <div id="sheetBody" style="display:grid;gap:14px">${contenido}</div></div></div>`;
 }
-function renderSheet() {
-  const { kind, key } = ui.sheet, p = P(), host = $("sheetHost");
-  let title, body;
-  if (kind === "var") {
-    const v = V(key), val = valOf(v), e = v.eval(val, p);
-    title = v.name;
-    body = `<div class="meas" data-s="${e.s}" style="display:grid;gap:6px"><span class="num">${fmt(val, v.d)}<small>${v.unit}</small></span>${bullet(v, val, p)}<span class="state">${IC[e.s]}${e.label}</span><span class="ideal">Ideal: ${v.ideal(p)}</span>${e.eff ? `<span class="eff">${e.eff}</span>` : ""}</div>
-      <dl class="kv"><div><dt>Qué es</dt><dd>${v.what}</dd></div><div><dt>Rango ideal para ${esc(p.name.toLowerCase())}</dt><dd>${v.ideal(p)} <span class="hint">(${esc(p.src || "receta propia")})</span></dd></div><div><dt>Qué hace el sistema</dt><dd>${v.does(p)}</dd></div></dl>
+function mostrarPanel() {
+  const { kind, key } = vista.panel, p = recetaActual(), contenedor = $("sheetHost");
+  let titulo, contenido;
+  if (kind === "torre") [titulo, contenido] = panelTorre(kind, key);
+  else if (kind === "var") {
+    const v = buscarVariable(key), val = valorDe(v), e = val == null ? estado("warn", "Sin dato", "El sensor no está enviando lecturas") : v.eval(val, p);
+    titulo = v.name;
+    contenido = `<div class="meas" data-s="${e.s}" style="display:grid;gap:6px"><span class="num">${formatoNum(val, v.d)}<small>${v.unit}</small></span>${barraRango(v, val, p)}<span class="state">${ICONOS[e.s]}${e.label}</span><span class="ideal">Ideal: ${v.ideal(p)}</span>${e.eff ? `<span class="eff">${e.eff}</span>` : ""}</div>
+      <dl class="kv"><div><dt>Qué es</dt><dd>${v.what}</dd></div><div><dt>Rango ideal para ${escaparHtml(p.name.toLowerCase())}</dt><dd>${v.ideal(p)} <span class="hint">(${escaparHtml(p.src || "receta propia")})</span></dd></div><div><dt>Qué hace el sistema</dt><dd>${v.does(p)}</dd></div></dl>
       <div><div class="label">Últimas 24 horas</div><svg class="plot" id="sheetPlot" viewBox="0 0 640 220" role="img" aria-label="Gráfica de 24 horas de ${v.name}"></svg></div>`;
   } else {
-    const d = devState(key); title = d.name;
-    const blocked = key === "riego" && sim.s.lvl <= 10;
-    const mixLeft = sim.lastDose ? (p.mezcla * 60000 - (sim.t - sim.lastDose)) / 1000 : 0;
-    const status = `<div class="row"><div><div class="word" style="font-size:24px">${d.on ? (key === "dosis" ? "Dosificando" : key === "riego" ? "Nebulizando" : "Encendida") : (key === "dosis" ? "En espera" : key === "riego" && blocked ? "Detenida" : key === "riego" && ui.auto ? "En pausa" : "Apagada")}</div><p class="hint">${d.d}</p></div>
-      ${key !== "dosis" ? `<button type="button" class="switch" role="switch" data-eq="${key}" aria-checked="${d.on}" aria-label="${d.name}" ${ui.auto || blocked || !sim.wifi ? "disabled" : ""}></button>` : ""}</div>`;
-    const info = { riego: `Ciclo temporizado: ${p.riegoOn} s encendida, pausa de ${p.pausaDia} s (día) y ${p.pausaNoche} s (noche). Protección por nivel ≤ 10 %.`,
-      dosis: `Evalúa CE y pH en cada lectura. Para la CE dosifica ${fmt(p.doseEc, 0)} s de concentrado A y luego ${fmt(p.doseEc, 0)} s de B; para el pH, ${fmt(p.dosePh)} s de corrector. Espera ${p.mezcla} min de mezcla entre dosis.` }[key];
-    let ctl = "";
-    if (key === "dosis") {
-      const can = sim.wifi && sim.s.lvl > 10 && !sim.dosing && !(mixLeft > 0);
-      const why = !sim.wifi ? "Sin conexión con el cultivo." : sim.s.lvl <= 10 ? "No se puede: el depósito está casi vacío." : sim.dosing ? "Hay una dosis en curso." : mixLeft > 0 ? `Espera ${dur(mixLeft)} a que se mezcle la última dosis.` : "Añade una dosis si lo ves necesario.";
-      ctl = `<div class="label">Añadir a mano</div><p class="hint">${why}</p><div class="dose">
-        <button type="button" class="btn" data-dose="nut" ${can ? "" : "disabled"}>Nutrientes A + B<small>${fmt(p.doseEc, 0)} s de cada uno</small></button>
-        <button type="button" class="btn" data-dose="phup" ${can ? "" : "disabled"}>Subir pH<small>Dosis de ${fmt(p.dosePh)} s</small></button>
-        <button type="button" class="btn" data-dose="phdn" ${can ? "" : "disabled"}>Bajar pH<small>Dosis de ${fmt(p.dosePh)} s</small></button></div>`;
-    } else if (ui.auto) ctl = `<p class="hint">En modo automático lo gobierna el ESP32. Cambia a modo manual para operarlo.</p><div class="btns"><button type="button" class="btn tonal" data-c="manual-ask">Cambiar a modo manual</button></div>`;
-    else if (blocked) ctl = `<p class="hint">Bloqueado hasta que rellenes el depósito.</p>`;
-    const conf = { "manual": ["¿Cambiar a modo manual? Los lazos de control quedarán en pausa; la protección de la bomba por nivel sigue activa.", "manual-yes", "Sí, cambiar a manual"],
+    const d = estadoEquipo(key); titulo = d.name;
+    const bloqueado = key === "riego" && simulador.s.lvl <= 10;
+    const mezclaRestante = simulador.ultimaDosis ? (p.mezcla * 60000 - (simulador.t - simulador.ultimaDosis)) / 1000 : 0;
+    const estadoTexto = `<div class="row"><div><div class="word" style="font-size:24px">${d.on ? (key === "dosis" ? "Dosificando" : key === "riego" ? "Nebulizando" : "Encendida") : (key === "dosis" ? "En espera" : key === "riego" && bloqueado ? "Detenida" : key === "riego" && vista.automatico ? "En pausa" : "Apagada")}</div><p class="hint">${d.d}</p></div>
+      ${key !== "dosis" ? `<button type="button" class="switch" role="switch" data-eq="${key}" aria-checked="${d.on}" aria-label="${d.name}" ${vista.automatico || bloqueado || !simulador.conWifi || !puedeOperar() ? "disabled" : ""}></button>` : ""}</div>`;
+    const explicacion = { riego: `Ciclo temporizado: ${p.riegoSeg} s encendida, pausa de ${p.pausaDia} s (día) y ${p.pausaNoche} s (noche). Protección por nivel ≤ 10 %.`,
+      dosis: `Evalúa CE y pH en cada lectura. Para la CE dosifica ${formatoNum(p.dosisCE, 0)} s de concentrado A y luego ${formatoNum(p.dosisCE, 0)} s de B; para el pH, ${formatoNum(p.dosisPH)} s de corrector. Espera ${p.mezcla} min de mezcla entre dosis.` }[key];
+    let controles = "";
+    if (!puedeOperar()) controles = `<p class="hint">Tu perfil es de solo lectura. Si hace falta operar un equipo, avisa al administrador.</p>`;
+    else if (key === "dosis") {
+      const can = simulador.conWifi && simulador.s.lvl > 10 && !simulador.dosisEnCurso && !(mezclaRestante > 0);
+      const why = !simulador.conWifi ? "Sin conexión con el cultivo." : simulador.s.lvl <= 10 ? "No se puede: el depósito está casi vacío." : simulador.dosisEnCurso ? "Hay una dosis en curso." : mezclaRestante > 0 ? `Espera ${duracion(mezclaRestante)} a que se mezcle la última dosis.` : "Añade una dosis si lo ves necesario.";
+      controles = `<div class="label">Añadir a mano</div><p class="hint">${why}</p><div class="dose">
+        <button type="button" class="btn" data-dose="nut" ${can ? "" : "disabled"}>Nutrientes A + B<small>${formatoNum(p.dosisCE, 0)} s de cada uno</small></button>
+        <button type="button" class="btn" data-dose="phup" ${can ? "" : "disabled"}>Subir pH<small>Dosis de ${formatoNum(p.dosisPH)} s</small></button>
+        <button type="button" class="btn" data-dose="phdn" ${can ? "" : "disabled"}>Bajar pH<small>Dosis de ${formatoNum(p.dosisPH)} s</small></button></div>`;
+    } else if (!puedeOperar()) controles = "";
+    else if (vista.automatico) controles = `<p class="hint">En modo automático lo gobierna el ESP32. Cambia a modo manual para operarlo.</p><div class="btns"><button type="button" class="btn tonal" data-c="manual-ask">Cambiar a modo manual</button></div>`;
+    else if (bloqueado) controles = `<p class="hint">Bloqueado hasta que rellenes el depósito.</p>`;
+    const confirmacion = { "manual": ["¿Cambiar a modo manual? Los lazos de control quedarán en pausa; la protección de la bomba por nivel sigue activa.", "manual-yes", "Sí, cambiar a manual"],
       "riego-off": ["¿Detener la nebulización? Sin niebla, las raíces se deshidratan en pocos minutos.", "riego-yes", "Sí, apagar"],
-      ...(ui.sheetConfirm && ui.sheetConfirm.startsWith("dose:") ? { [ui.sheetConfirm]: [`¿Añadir una dosis para ${DOSES[ui.sheetConfirm.slice(5)].name}?`, "dose-yes", "Sí, añadir"] } : {}) }[ui.sheetConfirm];
-    body = status + `<dl class="kv"><div><dt>Cómo funciona</dt><dd>${info}</dd></div></dl>` + ctl +
-      (conf ? `<div class="confirm">${conf[0]}<div class="btns"><button type="button" class="btn primary" data-c="${conf[1]}">${conf[2]}</button><button type="button" class="btn" data-c="no">Cancelar</button></div></div>` : "");
+      ...(vista.confirmacionPanel && vista.confirmacionPanel.startsWith("dose:") ? { [vista.confirmacionPanel]: [`¿Añadir una dosis para ${DOSIS[vista.confirmacionPanel.slice(5)].name}?`, "dose-yes", "Sí, añadir"] } : {}) }[vista.confirmacionPanel];
+    contenido = estadoTexto + `<dl class="kv"><div><dt>Cómo funciona</dt><dd>${explicacion}</dd></div></dl>` + controles +
+      (confirmacion ? `<div class="confirm">${confirmacion[0]}<div class="btns"><button type="button" class="btn primary" data-c="${confirmacion[1]}">${confirmacion[2]}</button><button type="button" class="btn" data-c="no">Cancelar</button></div></div>` : "");
   }
-  if (host.firstChild) { $("sheetTitle").textContent = title; const sb = $("sheetBody"), y = sb.parentElement.scrollTop; const f = document.activeElement?.dataset?.c || document.activeElement?.dataset?.dose; sb.innerHTML = body; sb.parentElement.scrollTop = y; if (f) sb.querySelector(`[data-c="${f}"],[data-dose="${f}"]`)?.focus(); }
-  else host.innerHTML = sheetFrame(title, body);
-  if (kind === "var") drawPlot($("sheetPlot"), series(key, "dia"), V(key), p);
+  if (contenedor.firstChild) { $("sheetTitle").textContent = titulo; const sb = $("sheetBody"), y = sb.parentElement.scrollTop; const f = document.activeElement?.dataset?.c || document.activeElement?.dataset?.dose; sb.innerHTML = contenido; sb.parentElement.scrollTop = y; if (f) sb.querySelector(`[data-c="${f}"],[data-dose="${f}"]`)?.focus(); }
+  else contenedor.innerHTML = marcoPanel(titulo, contenido);
+  if (kind === "var") dibujarGrafica($("sheetPlot"), serieDatos(key, "dia"), buscarVariable(key), p);
 }
-$("sheetHost").addEventListener("click", e => { if (e.target.dataset.bg) closeSheet(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && ui.sheet) closeSheet(); });
+$("sheetHost").addEventListener("click", e => { if (e.target.dataset.bg) cerrarPanel(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && vista.panel) cerrarPanel(); });
 
-let toastT;
-function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
-function apply(label, fn) { toast("Aplicando…"); setTimeout(() => { fn(); toast("Listo: " + label); render(); }, 1200); }
-const NAMES = { riego: "riego" };
+let temporizadorMensaje;
+function mostrarMensaje(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(temporizadorMensaje); temporizadorMensaje = setTimeout(() => t.hidden = true, 2600); }
+function aplicarOrden(label, fn) { mostrarMensaje("Aplicando…"); setTimeout(() => { fn(); mostrarMensaje("Listo: " + label); actualizarPantalla(); }, 1200); }
+const NOMBRES_EQUIPOS = { riego: "riego" };
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.var) return openSheet("var", b.dataset.var);
-  if (b.dataset.dev) return openSheet("dev", b.dataset.dev);
-  if (b.dataset.close != null) return closeSheet();
-  if (b.dataset.sim) return simAction(b.dataset.sim);
+  if (b.dataset.torre) return abrirPanel("torre", b.dataset.torre);
+  if (b.dataset.ir) return irA(b.dataset.ir);
+  if (b.dataset.c && b.dataset.c.startsWith("torre-")) return accionTorre(b.dataset.c);
+  if (b.dataset.var) return abrirPanel("var", b.dataset.var);
+  if (b.dataset.dev) return abrirPanel("dev", b.dataset.dev);
+  if (b.dataset.close != null) return cerrarPanel();
+  if (b.dataset.sim) return simularSituacion(b.dataset.sim);
   if (b.id === "swAuto") {
-    if (ui.auto) { ui.autoConfirm = true; renderAuto(true); }
-    else apply("control automático activado", () => { ui.auto = true; sim.cycleAt = sim.t; addEvent("i", "Volviste al control automático", "Tú", "user"); });
+    if (vista.automatico) { vista.confirmarManual = true; mostrarControl(true); }
+    else if (modoReal) enviarOrden({ modo: "automatico" }, "control automático activado");
+    else aplicarOrden("control automático activado", () => { vista.automatico = true; simulador.inicioCiclo = simulador.t; agregarEvento("i", "Volviste al control automático", "Tú", "user"); });
     return;
   }
   if (b.dataset.eq) {
-    const k = b.dataset.eq, on = sim.relays[k];
-    if (k === "riego" && on) { ui.sheetConfirm = "riego-off"; renderSheet(); return; }
-    apply(`${NAMES[k]} ${on ? "apagado" : "encendido"}`, () => { sim.relays[k] = !on; addEvent("i", `${NAMES[k][0].toUpperCase() + NAMES[k].slice(1)} ${on ? "apagado" : "encendido"} a mano`, "Tú", "user"); });
+    const k = b.dataset.eq, on = simulador.reles[k];
+    if (k === "riego" && on) { vista.confirmacionPanel = "riego-off"; mostrarPanel(); return; }
+    if (modoReal) return enviarOrden({ "reles/bomba": !on }, "nebulización encendida");
+    aplicarOrden(`${NOMBRES_EQUIPOS[k]} ${on ? "apagado" : "encendido"}`, () => { simulador.reles[k] = !on; agregarEvento("i", `${NOMBRES_EQUIPOS[k][0].toUpperCase() + NOMBRES_EQUIPOS[k].slice(1)} ${on ? "apagado" : "encendido"} a mano`, "Tú", "user"); });
     return;
   }
-  if (b.dataset.dose) { ui.sheetConfirm = "dose:" + b.dataset.dose; renderSheet(); return; }
+  if (b.dataset.dose) { vista.confirmacionPanel = "dose:" + b.dataset.dose; mostrarPanel(); return; }
   const c = b.dataset.c; if (!c) return;
-  if (c === "no") { ui.sheetConfirm = null; ui.autoConfirm = false; ui.sheet ? renderSheet() : renderAuto(true); }
-  if (c === "manual-ask") { ui.sheetConfirm = "manual"; renderSheet(); }
-  if (c === "manual-yes") { ui.sheetConfirm = null; ui.autoConfirm = false; apply("control manual activado", () => { ui.auto = false; addEvent("w", "Pasaste a control manual", "Tú", "user"); }); }
-  if (c === "riego-yes") { ui.sheetConfirm = null; apply("riego apagado", () => { sim.relays.riego = false; addEvent("w", "Riego apagado a mano", "Tú", "user"); }); }
-  if (c === "dose-yes") { const k = ui.sheetConfirm.slice(5); ui.sheetConfirm = null; apply(`dosis para ${DOSES[k].name} en curso`, () => startDose(k, "user")); }
+  if (c === "no") { vista.confirmacionPanel = null; vista.confirmarManual = false; vista.panel ? mostrarPanel() : mostrarControl(true); }
+  if (c === "manual-ask") { vista.confirmacionPanel = "manual"; mostrarPanel(); }
+  if (c === "manual-yes" && modoReal) { vista.confirmacionPanel = null; vista.confirmarManual = false; return enviarOrden({ modo: "manual", "reles/bomba": simulador.reles.riego }, "control manual activado"); }
+  if (c === "riego-yes" && modoReal) { vista.confirmacionPanel = null; return enviarOrden({ "reles/bomba": false }, "nebulización apagada"); }
+  if (c === "dose-yes" && modoReal) { const k = vista.confirmacionPanel.slice(5); vista.confirmacionPanel = null; return enviarOrden({ dosis: { id: String(Date.now()), tipo: { nut: "nutrientes", phup: "phMas", phdn: "phMenos" }[k] } }, `dosis para ${DOSIS[k].name}`); }
+  if (c === "manual-yes") { vista.confirmacionPanel = null; vista.confirmarManual = false; aplicarOrden("control manual activado", () => { vista.automatico = false; agregarEvento("w", "Pasaste a control manual", "Tú", "user"); }); }
+  if (c === "riego-yes") { vista.confirmacionPanel = null; aplicarOrden("riego apagado", () => { simulador.reles.riego = false; agregarEvento("w", "Riego apagado a mano", "Tú", "user"); }); }
+  if (c === "dose-yes") { const k = vista.confirmacionPanel.slice(5); vista.confirmacionPanel = null; aplicarOrden(`dosis para ${DOSIS[k].name} en curso`, () => iniciarDosis(k, "user")); }
 });
 
 /* ===== Gráficas ===== */
-function series(k, period) {
-  const now = sim.t;
-  if (period === "dia") return hist.filter(r => r.t > now - 864e5).map(r => ({ t: r.t, v: r[k] }));
-  const span = period === "semana" ? 7 * 864e5 : 30 * 864e5, bucket = period === "semana" ? 36e5 : 4 * 36e5, out = [];
-  let cur = null;
-  for (const r of hist) {
-    if (r.t <= now - span) continue;
-    const b = Math.floor(r.t / bucket) * bucket;
-    if (!cur || cur.t !== b) { cur && out.push({ t: cur.t, v: cur.sum / cur.n }); cur = { t: b, sum: 0, n: 0 }; }
-    cur.sum += r[k]; cur.n++;
+function serieDatos(k, period) {
+  const now = simulador.t;
+  if (period === "dia") return registros.filter(r => r.t > now - 864e5 && r[k] != null).map(r => ({ t: r.t, v: r[k] }));
+  const rango = period === "semana" ? 7 * 864e5 : 30 * 864e5, intervalo = period === "semana" ? 36e5 : 4 * 36e5, salida = [];
+  let actual = null;
+  for (const r of registros) {
+    if (r.t <= now - rango || r[k] == null) continue;
+    const b = Math.floor(r.t / intervalo) * intervalo;
+    if (!actual || actual.t !== b) { actual && salida.push({ t: actual.t, v: actual.sum / actual.n }); actual = { t: b, sum: 0, n: 0 }; }
+    actual.sum += r[k]; actual.n++;
   }
-  cur && out.push({ t: cur.t, v: cur.sum / cur.n });
-  return out;
+  actual && salida.push({ t: actual.t, v: actual.sum / actual.n });
+  return salida;
 }
-function niceStep(range) { const raw = range / 4, m = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / m; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * m; }
-function drawPlot(svg, pts, v, p) {
+function pasoEje(range) { const raw = range / 4, m = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / m; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * m; }
+function dibujarGrafica(svg, puntos, v, p) {
   if (!svg) return;
   const W = Math.max(300, Math.round(svg.getBoundingClientRect().width) || 640), H = 220, L = 44, Rm = 12, T = 10, B = 26;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  if (pts.length < 2) { svg.innerHTML = `<text x="${W / 2}" y="110" text-anchor="middle">Aún no hay datos</text>`; return; }
-  const [b0, b1] = v.band(p), vals = pts.map(x => x.v);
-  let lo = Math.min(...vals, b0), hi = Math.max(...vals, b1);
+  if (puntos.length < 2) { svg.innerHTML = `<text x="${W / 2}" y="110" text-anchor="middle">Aún no hay datos</text>`; return; }
+  const [b0, b1] = v.band(p), valores = puntos.map(x => x.v);
+  let lo = Math.min(...valores, b0), hi = Math.max(...valores, b1);
   if (v.k === "lvl") { lo = 0; hi = 100; } else if (v.k === "hum") { lo = Math.min(lo, 40); hi = Math.min(100, Math.max(hi, 90)); }
   const pad = (hi - lo) * .08 || .5; if (v.k !== "lvl") { lo -= pad; hi += pad; }
-  const step = niceStep(hi - lo); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
-  const t0 = pts[0].t, t1 = pts[pts.length - 1].t;
+  const step = pasoEje(hi - lo); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const t0 = puntos[0].t, t1 = puntos[puntos.length - 1].t;
   const x = t => L + (W - L - Rm) * (t - t0) / (t1 - t0 || 1), y = val => T + (H - T - B) * (1 - (val - lo) / (hi - lo));
   let g = `<rect x="${L}" y="${y(Math.min(b1, hi))}" width="${W - L - Rm}" height="${Math.max(0, y(Math.max(b0, lo)) - y(Math.min(b1, hi)))}" fill="var(--band)"/>`;
   const dec = step < 0.1 ? 2 : step < 1 ? 1 : 0;
-  for (let val = lo; val <= hi + step / 2; val += step) g += `<line class="grid" x1="${L}" x2="${W - Rm}" y1="${y(val)}" y2="${y(val)}"/><text x="${L - 6}" y="${y(val) + 4}" text-anchor="end">${fmt(val, dec)}</text>`;
-  const span = t1 - t0, lab = span > 3 * 864e5 ? dmy : hhmm;
-  for (let i = 0; i <= 4; i++) { const t = t0 + span * i / 4; g += `<text x="${x(t)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${lab(t)}</text>`; }
-  g += `<polyline points="${pts.map(q => x(q.t).toFixed(1) + "," + y(q.v).toFixed(1)).join(" ")}" fill="none" stroke="var(--plot)" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
-  const e = pts[pts.length - 1]; g += `<circle cx="${x(e.t)}" cy="${y(e.v)}" r="4.5" fill="var(--plot)" stroke="var(--surface)" stroke-width="2"/>`;
+  for (let val = lo; val <= hi + step / 2; val += step) g += `<line class="grid" x1="${L}" x2="${W - Rm}" y1="${y(val)}" y2="${y(val)}"/><text x="${L - 6}" y="${y(val) + 4}" text-anchor="end">${formatoNum(val, dec)}</text>`;
+  const rango = t1 - t0, lab = rango > 3 * 864e5 ? diaMes : horaMin;
+  for (let i = 0; i <= 4; i++) { const t = t0 + rango * i / 4; g += `<text x="${x(t)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${lab(t)}</text>`; }
+  g += `<polyline points="${puntos.map(q => x(q.t).toFixed(1) + "," + y(q.v).toFixed(1)).join(" ")}" fill="none" stroke="var(--plot)" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  const e = puntos[puntos.length - 1]; g += `<circle cx="${x(e.t)}" cy="${y(e.v)}" r="4.5" fill="var(--plot)" stroke="var(--surface)" stroke-width="2"/>`;
   svg.innerHTML = g;
 }
 
-/* ===== Actividad ===== */
-function renderAct() {
-  const v = V(ui.hv), p = P(), pts = series(v.k, ui.hp);
-  $("histVars").innerHTML = VARS.map(x => `<button type="button" data-hv="${x.k}" aria-pressed="${x.k === ui.hv}">${x.name}</button>`).join("");
-  document.querySelectorAll("#histPeriod button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === ui.hp));
+/* ===== Historial y bitácora ===== */
+function mostrarHistorial() {
+  const v = buscarVariable(vista.varHistorial), p = recetaActual(), puntos = serieDatos(v.k, vista.periodoHistorial);
+  $("histVars").innerHTML = VARIABLES.map(x => `<button type="button" data-hv="${x.k}" aria-pressed="${x.k === vista.varHistorial}">${x.name}</button>`).join("");
+  document.querySelectorAll("#histPeriod button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === vista.periodoHistorial));
   $("histTitle").textContent = v.name + (v.unit ? ` (${v.unit})` : "");
-  $("histRange").textContent = { dia: "Últimas 24 h", semana: "7 días · promedio por hora", mes: "30 días · promedio cada 4 h" }[ui.hp];
-  drawPlot($("histPlot"), pts, v, p);
-  const vals = pts.map(q => q.v), avg = vals.reduce((a, b) => a + b, 0) / (vals.length || 1);
-  $("histStats").innerHTML = [["Promedio", avg], ["Mínimo", Math.min(...vals)], ["Máximo", Math.max(...vals)]].map(([n, val]) => `<div class="stat"><b>${fmt(val, v.d)}</b><span>${n}</span></div>`).join("");
-  $("feed").innerHTML = ui.events.slice(0, 20).map(ev => `<li data-k="${ev.kind}"><span class="ic">${IC[ev.ic] || IC.info}</span><span>${esc(ev.msg)}<span class="who">${esc(ev.who)}</span></span><time>${hhmm(ev.t)}</time></li>`).join("");
+  $("histRange").textContent = { dia: "Últimas 24 h", semana: "7 días · promedio por hora", mes: "30 días · promedio cada 4 h" }[vista.periodoHistorial];
+  dibujarGrafica($("histPlot"), puntos, v, p);
+  const valores = puntos.map(q => q.v), promedio = valores.reduce((a, b) => a + b, 0) / (valores.length || 1);
+  $("histStats").innerHTML = [["Promedio", promedio], ["Mínimo", Math.min(...valores)], ["Máximo", Math.max(...valores)]].map(([n, val]) => `<div class="stat"><b>${formatoNum(val, v.d)}</b><span>${n}</span></div>`).join("");
+  $("feed").innerHTML = vista.eventos.slice(0, 20).map(ev => `<li data-k="${ev.kind}"><span class="ic">${ICONOS[ev.ic] || ICONOS.info}</span><span>${escaparHtml(ev.msg)}<span class="who">${escaparHtml(ev.who)}</span></span><time>${horaMin(ev.t)}</time></li>`).join("");
 }
-$("histVars").addEventListener("click", e => { const b = e.target.closest("[data-hv]"); if (b) { ui.hv = b.dataset.hv; renderAct(); } });
-$("histPeriod").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { ui.hp = b.dataset.p; renderAct(); } });
+$("histVars").addEventListener("click", e => { const b = e.target.closest("[data-hv]"); if (b) { vista.varHistorial = b.dataset.hv; mostrarHistorial(); } });
+$("histPeriod").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { vista.periodoHistorial = b.dataset.p; mostrarHistorial(); } });
 $("btnCopy").onclick = async () => {
-  const v = V(ui.hv), rows = series(v.k, ui.hp);
-  const csv = "fecha;hora;" + v.name + (v.unit ? " (" + v.unit + ")" : "") + "\n" + rows.map(r => `${new Date(r.t).toLocaleDateString("es-PE")};${hhmm(r.t)};${fmt(r.v, v.d)}`).join("\n");
-  try { await navigator.clipboard.writeText(csv); $("copyMsg").textContent = `Copiadas ${rows.length} filas. Pégalas en Excel.`; }
-  catch (e) { const a = $("copyArea"); a.value = csv; a.classList.remove("sr"); a.style.cssText = "width:100%;height:120px;margin-top:8px;border-radius:12px"; a.select(); $("copyMsg").textContent = "Selecciona el texto y cópialo con Ctrl+C."; }
+  const v = buscarVariable(vista.varHistorial), filas = serieDatos(v.k, vista.periodoHistorial);
+  const textoCsv = "fecha;hora;" + v.name + (v.unit ? " (" + v.unit + ")" : "") + "\n" + filas.map(r => `${new Date(r.t).toLocaleDateString("es-PE")};${horaMin(r.t)};${formatoNum(r.v, v.d)}`).join("\n");
+  try { await navigator.clipboard.writeText(textoCsv); $("copyMsg").textContent = `Copiadas ${filas.length} filas. Pégalas en Excel.`; }
+  catch (e) { const a = $("copyArea"); a.value = textoCsv; a.classList.remove("sr"); a.style.cssText = "width:100%;height:120px;margin-top:8px;border-radius:12px"; a.select(); $("copyMsg").textContent = "Selecciona el texto y cópialo con Ctrl+C."; }
 };
 
-/* ===== Automatización ===== */
-function renderAuto(full) {
-  const p = P(), s = sim.s, R = sim.relays;
-  $("swAuto").setAttribute("aria-checked", ui.auto); $("swAuto").closest(".row").querySelector(".t").textContent = "Modo de operación: " + (ui.auto ? "automático" : "manual");
-  $("autoDesc").textContent = ui.auto ? "El ESP32 ejecuta los lazos de control de la receta (nebulización y dosificación de CE y pH) y vigila la luz diaria y el riesgo de helada." : "Operación manual de actuadores. Si se pierde la comunicación durante 5 min, el ESP32 vuelve a modo automático.";
-  $("autoConfirm").innerHTML = ui.autoConfirm ? `<div class="confirm">¿Cambiar a modo manual? Los lazos de control quedarán en pausa; la protección de la bomba por nivel sigue activa.
+/* ===== Control: modo, próximas acciones y reglas ===== */
+function mostrarControl(full) {
+  const p = recetaActual(), s = simulador.s, R = simulador.reles;
+  $("swAuto").setAttribute("aria-checked", vista.automatico); $("swAuto").disabled = !puedeOperar(); $("swAuto").closest(".row").querySelector(".t").textContent = "Modo de operación: " + (vista.automatico ? "automático" : "manual");
+  $("autoDesc").textContent = vista.automatico ? "El ESP32 ejecuta los lazos de control de la receta (nebulización y dosificación de CE y pH) y vigila la luz diaria y el riesgo de helada." : "Operación manual de actuadores. Si se pierde la comunicación durante 5 min, el ESP32 vuelve a modo automático.";
+  $("autoConfirm").innerHTML = vista.confirmarManual ? `<div class="confirm">¿Cambiar a modo manual? Los lazos de control quedarán en pausa; la protección de la bomba por nivel sigue activa.
     <div class="btns"><button type="button" class="btn primary" data-c="manual-yes">Sí, cambiar a manual</button><button type="button" class="btn" data-c="no">Cancelar</button></div></div>` : "";
-  const pausa = isDay(sim.t) ? p.pausaDia : p.pausaNoche, left = ((R.riego ? p.riegoOn : pausa) * 1000 - (sim.t - sim.cycleAt)) / 1000;
-  const mixLeft = sim.lastDose ? (p.mezcla * 60000 - (sim.t - sim.lastDose)) / 1000 : 0;
-  const nx = !ui.auto ? [{ ic: "user", when: "Modo manual", what: "Lazos de control en pausa hasta volver a modo automático" }] : [
-    { ic: "drop", when: s.lvl <= 10 ? "Detenida" : R.riego ? "Ahora" : "En " + dur(left), what: s.lvl <= 10 ? "Nebulización bloqueada hasta reponer el depósito" : R.riego ? `Nebulización en curso (${p.riegoOn} s)` : "Próxima nebulización" },
-    { ic: "sun", when: "A las 00:00", what: `Cierre de la luz del día (hoy van ${fmt(s.dli)} mol/m²)` },
-    { ic: "flask", when: mixLeft > 0 ? "En " + dur(mixLeft) : "Próxima lectura", what: "Evaluación de CE y pH para dosificar" },
-    { ic: "frost", when: sim.frostOn ? "Ahora" : "Vigilando", what: sim.frostOn ? `Alarma de helada activa: se apaga al subir a ${p.heladaMin + 1} °C` : `Alarma de helada si el aire baja a ${p.heladaMin} °C (ahora ${fmt(s.at)} °C)` },
+  const pausa = esDeDia(simulador.t) ? p.pausaDia : p.pausaNoche, restante = ((R.riego ? p.riegoSeg : pausa) * 1000 - (simulador.t - simulador.inicioCiclo)) / 1000;
+  const mezclaRestante = simulador.ultimaDosis ? (p.mezcla * 60000 - (simulador.t - simulador.ultimaDosis)) / 1000 : 0;
+  const proximas = !vista.automatico ? [{ ic: "user", when: "Modo manual", what: "Lazos de control en pausa hasta volver a modo automático" }] : [
+    { ic: "drop", when: s.lvl <= 10 ? "Detenida" : R.riego ? "Ahora" : "En " + duracion(restante), what: s.lvl <= 10 ? "Nebulización bloqueada hasta reponer el depósito" : R.riego ? `Nebulización en curso (${p.riegoSeg} s)` : "Próxima nebulización" },
+    { ic: "sun", when: "A las 00:00", what: `Cierre de la luz del día (hoy van ${formatoNum(s.dli)} mol/m²)` },
+    { ic: "flask", when: mezclaRestante > 0 ? "En " + duracion(mezclaRestante) : "Próxima lectura", what: "Evaluación de CE y pH para dosificar" },
+    { ic: "frost", when: simulador.heladaActiva ? "Ahora" : "Vigilando", what: simulador.heladaActiva ? `Alarma de helada activa: se apaga al subir a ${p.heladaMin + 1} °C` : `Alarma de helada si el aire baja a ${p.heladaMin} °C (ahora ${formatoNum(s.at)} °C)` },
   ];
-  $("nexts").innerHTML = nx.map(n => `<div class="next"><span class="ic">${IC[n.ic]}</span><span class="when">${n.when}</span><span class="what">${n.what}</span></div>`).join("");
+  $("nexts").innerHTML = proximas.map(n => `<div class="next"><span class="ic">${ICONOS[n.ic]}</span><span class="when">${n.when}</span><span class="what">${n.what}</span></div>`).join("");
   if (!full) return;
-  renderRecipes();
-  const rule = (ic, t, when, then, lock = "") => `<div class="rule"><div class="hd"><span class="ic">${IC[ic]}</span><div><div class="t">${t}</div>${lock ? `<div class="lock">${lock}</div>` : ""}</div></div>
+  mostrarRecetas();
+  const regla = (ic, t, when, then, lock = "") => `<div class="rule"><div class="hd"><span class="ic">${ICONOS[ic]}</span><div><div class="t">${t}</div>${lock ? `<div class="lock">${lock}</div>` : ""}</div></div>
     <div class="flow"><div><b>Cuando</b><span>${when}</span></div><div><b>Entonces</b><span>${then}</span></div></div></div>`;
   $("rules").innerHTML = [
-    rule("drop", "Nebulización temporizada", `pasan ${p.pausaDia} s de pausa de día (${p.diaIni}–${p.diaFin}) o ${p.pausaNoche} s de noche`, `nebuliza durante ${p.riegoOn} s`),
-    rule("flask", "Dosificación de CE y pH", `CE < ${fmt(p.ecMin)} mS/cm o pH fuera de ${fmt(p.phMin)}–${fmt(p.phMax)}`, `dosifica (A y luego B, ${fmt(p.doseEc, 0)} s cada uno; pH ${fmt(p.dosePh)} s); espera ${p.mezcla} min de mezcla; corrige CE antes que pH`),
-    rule("sun", "Luz diaria (DLI)", "termina el día (00:00)", `compara la luz acumulada con ${fmt(p.dliMin, 0)}–${fmt(p.dliMax, 0)} mol/m² y avisa si queda fuera`, "Solo vigila: la malla se maneja a mano"),
-    rule("frost", "Aviso de helada con histéresis", `T aire ≤ ${p.heladaMin} °C`, `lanza alarma crítica; se apaga al subir a ${p.heladaMin + 1} °C`, "Solo avisa: no hay calefacción"),
-    rule("shield", "Protección de la bomba", "nivel del depósito ≤ 10 %", "detiene la nebulización y genera alarma crítica", "Siempre activa, también en modo manual"),
+    regla("drop", "Nebulización temporizada", `pasan ${p.pausaDia} s de pausa de día (${p.diaIni}–${p.diaFin}) o ${p.pausaNoche} s de noche`, `nebuliza durante ${p.riegoSeg} s`),
+    regla("flask", "Dosificación de CE y pH", `CE < ${formatoNum(p.ecMin)} mS/cm o pH fuera de ${formatoNum(p.phMin)}–${formatoNum(p.phMax)}`, `dosifica (A y luego B, ${formatoNum(p.dosisCE, 0)} s cada uno; pH ${formatoNum(p.dosisPH)} s); espera ${p.mezcla} min de mezcla; corrige CE antes que pH`),
+    regla("sun", "Luz diaria (DLI)", "termina el día (00:00)", `compara la luz acumulada con ${formatoNum(p.dliMin, 0)}–${formatoNum(p.dliMax, 0)} mol/m² y avisa si queda fuera`, "Solo vigila: la malla se maneja a mano"),
+    regla("frost", "Aviso de helada con histéresis", `T aire ≤ ${p.heladaMin} °C`, `lanza alarma crítica; se apaga al subir a ${p.heladaMin + 1} °C`, "Solo avisa: no hay calefacción"),
+    regla("shield", "Protección de la bomba", "nivel del depósito ≤ 10 %", "detiene la nebulización y genera alarma crítica", "Siempre activa, también en modo manual"),
   ].join("");
 }
-let editing = null, delAsk = null;
-const RFIELDS = [
+let editando = null, preguntaBorrar = null;
+const CAMPOS_RECETA = [
   ["Solución nutritiva", [["phMin", "pH mínimo"], ["phMax", "pH máximo"], ["ecMin", "CE mínima (mS/cm)"], ["ecMax", "CE máxima (mS/cm)"], ["aguaMin", "T solución mín. (°C)"], ["aguaMax", "T solución máx. (°C)"]]],
   ["Clima y luz", [["aireMin", "T aire mín. (°C)"], ["aireMax", "T aire máx. (°C)"], ["heladaMin", "Alarma de helada (°C)"], ["humMax", "HR máxima (%)"], ["dliMin", "Luz diaria mín. (mol/m²)"], ["dliMax", "Luz diaria máx. (mol/m²)"]]],
-  ["Nebulización", [["riegoOn", "Encendido (s)"], ["pausaDia", "Pausa diurna (s)"], ["pausaNoche", "Pausa nocturna (s)"], ["diaIni", "Inicio del día", "time"], ["diaFin", "Fin del día", "time"]]],
-  ["Dosificación", [["doseEc", "Pulso de A y de B (s)"], ["dosePh", "Pulso de pH (s)"], ["mezcla", "Espera de mezcla (min)"]]],
+  ["Nebulización", [["riegoSeg", "Encendido (s)"], ["pausaDia", "Pausa diurna (s)"], ["pausaNoche", "Pausa nocturna (s)"], ["diaIni", "Inicio del día", "time"], ["diaFin", "Fin del día", "time"]]],
+  ["Dosificación", [["dosisCE", "Pulso de A y de B (s)"], ["dosisPH", "Pulso de pH (s)"], ["mezcla", "Espera de mezcla (min)"]]],
 ];
-function renderRecipes() {
-  const keys = RFIELDS.flatMap(g => g[1].map(f => f[0]));
-  $("recipes").innerHTML = Object.entries(profiles).map(([id, r]) => {
-    const active = id === activeId, orig = BUILTIN[id], modified = r.builtin && orig && ["name", ...keys].some(k => r[k] !== orig[k]);
-    const val = (k, t) => t === "time" ? r[k] : fmt(r[k], k.startsWith("ec") || k.startsWith("ph") ? 2 : Number.isInteger(r[k]) ? 0 : 1);
-    const edit = `<div class="edit">
-        <label class="field" for="ed-name">Nombre del cultivo<input type="text" id="ed-name" value="${esc(r.name)}" maxlength="30"></label>
-        ${RFIELDS.map(([g, fs]) => `<div class="label">${g}</div><div class="fields wide">${fs.map(([k, n, t]) => `<label class="field" for="ed-${k}">${n}<input type="${t === "time" ? "time" : "text"}" ${t ? "" : 'inputmode="decimal"'} id="ed-${k}" value="${val(k, t)}"></label>`).join("")}</div>`).join("")}
+function mostrarRecetas() {
+  const claves = CAMPOS_RECETA.flatMap(g => g[1].map(f => f[0]));
+  $("recipes").innerHTML = Object.entries(recetas).map(([id, r]) => {
+    const enUso = id === idRecetaActiva, original = RECETAS_FABRICA[id], modificada = r.builtin && original && ["name", ...claves].some(k => r[k] !== original[k]);
+    const val = (k, t) => t === "time" ? r[k] : formatoNum(r[k], k.startsWith("ec") || k.startsWith("ph") ? 2 : Number.isInteger(r[k]) ? 0 : 1);
+    const formulario = `<div class="edit">
+        <label class="field" for="ed-name">Nombre del cultivo<input type="text" id="ed-name" value="${escaparHtml(r.name)}" maxlength="30"></label>
+        ${CAMPOS_RECETA.map(([g, fs]) => `<div class="label">${g}</div><div class="fields wide">${fs.map(([k, n, t]) => `<label class="field" for="ed-${k}">${n}<input type="${t === "time" ? "time" : "text"}" ${t ? "" : 'inputmode="decimal"'} id="ed-${k}" value="${val(k, t)}"></label>`).join("")}</div>`).join("")}
         <div class="btns"><button type="button" class="btn primary" data-rsave="${id}">Guardar receta</button><button type="button" class="btn" data-rcancel="1">Cancelar</button>
-          ${modified ? `<button type="button" class="btn" data-rreset="${id}">Restablecer valores de la fuente</button>` : ""}</div>
+          ${modificada ? `<button type="button" class="btn" data-rreset="${id}">Restablecer valores de la fuente</button>` : ""}</div>
         <p class="hint" id="ed-msg" role="status"></p></div>`;
-    const ask = delAsk === id ? `<div class="confirm">¿Eliminar la receta «${esc(r.name)}»? Esta acción no se puede deshacer${r.builtin ? " (podrás restaurarla desde «Restaurar recetas de fábrica»)" : ""}.
+    const confirmarBorrado = preguntaBorrar === id ? `<div class="confirm">¿Eliminar la receta «${escaparHtml(r.name)}»? Esta acción no se puede deshacer${r.builtin ? " (podrás restaurarla desde «Restaurar recetas de fábrica»)" : ""}.
         <div class="btns"><button type="button" class="btn primary" data-rdelyes="${id}">Sí, eliminar</button><button type="button" class="btn" data-rcancel="1">Cancelar</button></div></div>` : "";
-    return `<div class="recipe" data-active="${active}">
-      <div class="top"><span class="nm">${esc(r.name)}</span>${active ? `<span class="badge-on">En uso</span>` : ""}</div>
-      <div class="vals">pH ${fmt(r.phMin)}–${fmt(r.phMax)} · CE ${fmt(r.ecMin)}–${fmt(r.ecMax)} mS/cm<br>T aire ${r.aireMin}–${r.aireMax} °C · Luz ${fmt(r.dliMin, 0)}–${fmt(r.dliMax, 0)} mol/m²·día · Nebulización ${r.riegoOn} s / ${r.pausaDia} s</div>
-      <div class="src">${r.builtin ? "Fuente: " + esc(r.src) + (modified ? " · modificada" : "") : "Receta propia"}</div>
-      ${editing === id ? edit : delAsk === id ? ask : `<div class="btns">${active ? "" : `<button type="button" class="btn primary" data-ruse="${id}">Usar esta receta</button>`}<button type="button" class="btn" data-redit="${id}">Editar</button>
-        <button type="button" class="btn danger" data-rdel="${id}" ${active ? `disabled title="Activa otra receta antes de eliminar esta"` : ""}>Eliminar</button></div>${active ? `<p class="hint" style="font-size:12px">Para eliminarla, activa antes otra receta.</p>` : ""}`}
+    return `<div class="recipe" data-active="${enUso}">
+      <div class="top"><span class="nm">${escaparHtml(r.name)}</span>${enUso ? `<span class="badge-on">En uso</span>` : ""}</div>
+      <div class="vals">pH ${formatoNum(r.phMin)}–${formatoNum(r.phMax)} · CE ${formatoNum(r.ecMin)}–${formatoNum(r.ecMax)} mS/cm<br>T aire ${r.aireMin}–${r.aireMax} °C · Luz ${formatoNum(r.dliMin, 0)}–${formatoNum(r.dliMax, 0)} mol/m²·día · Nebulización ${r.riegoSeg} s / ${r.pausaDia} s</div>
+      <div class="src">${r.builtin ? "Fuente: " + escaparHtml(r.src) + (modificada ? " · modificada" : "") : "Receta propia"}</div>
+      ${!puedeOperar() ? "" : editando === id ? formulario : preguntaBorrar === id ? confirmarBorrado : `<div class="btns">${enUso ? "" : `<button type="button" class="btn primary" data-ruse="${id}">Usar esta receta</button>`}<button type="button" class="btn" data-redit="${id}">Editar</button>
+        <button type="button" class="btn danger" data-rdel="${id}" ${enUso ? `disabled title="Activa otra receta antes de eliminar esta"` : ""}>Eliminar</button></div>${enUso ? `<p class="hint" style="font-size:12px">Para eliminarla, activa antes otra receta.</p>` : ""}`}
     </div>`;
   }).join("");
-  const missing = Object.keys(BUILTIN).filter(id => !profiles[id]);
-  $("btnRestore").hidden = !missing.length;
-  $("btnRestore").textContent = `Restaurar recetas de fábrica (${missing.length})`;
-  $("sowDate").value = sowDate || ""; $("sowDays").textContent = sowDays() + " días";
+  const faltantes = Object.keys(RECETAS_FABRICA).filter(id => !recetas[id]);
+  $("btnRestore").hidden = !faltantes.length || !puedeOperar();
+  $("btnNewProfile").hidden = !puedeOperar();
+  $("sowDate").disabled = !puedeOperar();
+  $("btnRestore").textContent = `Restaurar recetas de fábrica (${faltantes.length})`;
+  $("sowDate").value = fechaSiembra || ""; $("sowDays").textContent = diasDeCultivo() + " días";
 }
-const num = id => parseFloat(($(id).value || "").replace(",", "."));
+const leerNumero = id => parseFloat(($(id).value || "").replace(",", "."));
 $("recipes").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const m = $("profileMsg");
-  if (b.dataset.ruse) { activeId = b.dataset.ruse; saveProfiles(); addEvent("i", "Receta activada: " + P().name, "Tú", "user"); m.className = "msg-ok"; m.textContent = `Receta de ${P().name} activada. El ESP32 tomará las consignas en menos de un minuto.`; render(); renderRecipes(); }
-  if (b.dataset.redit) { editing = b.dataset.redit; delAsk = null; renderRecipes(); $("ed-name").focus(); }
-  if (b.dataset.rcancel) { editing = null; delAsk = null; renderRecipes(); }
-  if (b.dataset.rdel) { delAsk = b.dataset.rdel; editing = null; renderRecipes(); }
-  if (b.dataset.rdelyes) { const id = b.dataset.rdelyes, n = profiles[id].name; if (id === activeId) return; delete profiles[id]; delAsk = null; saveProfiles(); m.className = "msg-ok"; m.textContent = `Receta «${n}» eliminada.`; addEvent("w", "Receta eliminada: " + n, "Tú", "user"); renderRecipes(); }
-  if (b.dataset.rreset) { const id = b.dataset.rreset; profiles[id] = { ...BUILTIN[id], builtin: true }; editing = null; saveProfiles(); m.className = "msg-ok"; m.textContent = `Receta de ${profiles[id].name} restablecida a los valores de su fuente.`; render(); renderRecipes(); }
+  if (b.dataset.ruse) { idRecetaActiva = b.dataset.ruse; guardarRecetas(); agregarEvento("i", "Receta activada: " + recetaActual().name, "Tú", "user"); m.className = "msg-ok"; m.textContent = `Receta de ${recetaActual().name} activada. El ESP32 tomará las consignas en menos de un minuto.`; actualizarPantalla(); mostrarRecetas(); }
+  if (b.dataset.redit) { editando = b.dataset.redit; preguntaBorrar = null; mostrarRecetas(); $("ed-name").focus(); }
+  if (b.dataset.rcancel) { editando = null; preguntaBorrar = null; mostrarRecetas(); }
+  if (b.dataset.rdel) { preguntaBorrar = b.dataset.rdel; editando = null; mostrarRecetas(); }
+  if (b.dataset.rdelyes) { const id = b.dataset.rdelyes, n = recetas[id].name; if (id === idRecetaActiva) return; delete recetas[id]; preguntaBorrar = null; guardarRecetas(); m.className = "msg-ok"; m.textContent = `Receta «${n}» eliminada.`; agregarEvento("w", "Receta eliminada: " + n, "Tú", "user"); mostrarRecetas(); }
+  if (b.dataset.rreset) { const id = b.dataset.rreset; recetas[id] = { ...RECETAS_FABRICA[id], builtin: true }; editando = null; guardarRecetas(); m.className = "msg-ok"; m.textContent = `Receta de ${recetas[id].name} restablecida a los valores de su fuente.`; actualizarPantalla(); mostrarRecetas(); }
   if (b.dataset.rsave) {
-    const id = b.dataset.rsave, name = $("ed-name").value.trim(), v = {}, errs = [];
-    for (const [, fs] of RFIELDS) for (const [k, n, t] of fs) {
-      if (t === "time") { const x = $("ed-" + k).value; if (/^\d{2}:\d{2}$/.test(x)) v[k] = x; else errs.push(`«${n}» debe tener formato HH:MM.`); }
-      else { const x = num("ed-" + k); if (!Number.isFinite(x) || (x < 0 && k !== "heladaMin")) errs.push(`«${n}» debe ser un número.`); else v[k] = x; }
+    const id = b.dataset.rsave, nombre = $("ed-name").value.trim(), v = {}, errores = [];
+    for (const [, fs] of CAMPOS_RECETA) for (const [k, n, t] of fs) {
+      if (t === "time") { const x = $("ed-" + k).value; if (/^\d{2}:\d{2}$/.test(x)) v[k] = x; else errores.push(`«${n}» debe tener formato HH:MM.`); }
+      else { const x = leerNumero("ed-" + k); if (!Number.isFinite(x) || (x < 0 && k !== "heladaMin")) errores.push(`«${n}» debe ser un número.`); else v[k] = x; }
     }
-    if (!name) errs.push("Escribe el nombre del cultivo.");
-    if (Object.entries(profiles).some(([k, x]) => k !== id && x.name.toLowerCase() === name.toLowerCase())) errs.push("Ya hay una receta con ese nombre.");
-    if (!errs.length) {
-      if (v.phMin >= v.phMax) errs.push("pH mínimo debe ser menor que pH máximo.");
-      if (v.phMin < 3 || v.phMax > 9) errs.push("El pH debe estar entre 3 y 9.");
-      if (v.ecMin >= v.ecMax) errs.push("CE mínima debe ser menor que CE máxima.");
-      if (v.aguaMin >= v.aguaMax) errs.push("T solución mínima debe ser menor que la máxima.");
-      if (v.aireMin >= v.aireMax) errs.push("T aire mínima debe ser menor que la máxima.");
-      if (v.dliMin >= v.dliMax) errs.push("Luz diaria mínima debe ser menor que la máxima.");
-      if (v.heladaMin >= v.aireMin) errs.push("La alarma de helada debe estar por debajo de la T aire mínima.");
-      if (v.riegoOn < 1) errs.push("La nebulización debe durar al menos 1 s.");
-      if (v.pausaDia > 1800 || v.pausaNoche > 1800) errs.push("Pausas mayores de 30 min ponen en riesgo las raíces.");
+    if (!nombre) errores.push("Escribe el nombre del cultivo.");
+    if (Object.entries(recetas).some(([k, x]) => k !== id && x.name.toLowerCase() === nombre.toLowerCase())) errores.push("Ya hay una receta con ese nombre.");
+    if (!errores.length) {
+      if (v.phMin >= v.phMax) errores.push("pH mínimo debe ser menor que pH máximo.");
+      if (v.phMin < 3 || v.phMax > 9) errores.push("El pH debe estar entre 3 y 9.");
+      if (v.ecMin >= v.ecMax) errores.push("CE mínima debe ser menor que CE máxima.");
+      if (v.aguaMin >= v.aguaMax) errores.push("T solución mínima debe ser menor que la máxima.");
+      if (v.aireMin >= v.aireMax) errores.push("T aire mínima debe ser menor que la máxima.");
+      if (v.dliMin >= v.dliMax) errores.push("Luz diaria mínima debe ser menor que la máxima.");
+      if (v.heladaMin >= v.aireMin) errores.push("La alarma de helada debe estar por debajo de la T aire mínima.");
+      if (v.riegoSeg < 1) errores.push("La nebulización debe durar al menos 1 s.");
+      if (v.pausaDia > 1800 || v.pausaNoche > 1800) errores.push("Pausas mayores de 30 min ponen en riesgo las raíces.");
     }
-    if (errs.length) { $("ed-msg").className = "msg-err"; $("ed-msg").textContent = errs.join(" "); return; }
-    Object.assign(profiles[id], { name, ...v }); editing = null; saveProfiles(); m.className = "msg-ok"; m.textContent = `Receta «${name}» guardada.`; addEvent("i", "Receta modificada: " + name, "Tú", "user"); render(); renderRecipes();
+    if (errores.length) { $("ed-msg").className = "msg-err"; $("ed-msg").textContent = errores.join(" "); return; }
+    Object.assign(recetas[id], { name: nombre, ...v }); editando = null; guardarRecetas(); m.className = "msg-ok"; m.textContent = `Receta «${nombre}» guardada.`; agregarEvento("i", "Receta modificada: " + nombre, "Tú", "user"); actualizarPantalla(); mostrarRecetas();
   }
 });
 $("btnRestore").onclick = () => {
-  const missing = Object.keys(BUILTIN).filter(id => !profiles[id]);
-  for (const id of missing) profiles[id] = { ...BUILTIN[id], builtin: true };
-  const ordered = {}; for (const id of Object.keys(BUILTIN)) ordered[id] = profiles[id]; for (const [id, r] of Object.entries(profiles)) if (!ordered[id]) ordered[id] = r;
-  profiles = ordered; saveProfiles(); $("profileMsg").className = "msg-ok"; $("profileMsg").textContent = `Se restauraron ${missing.length} recetas de fábrica.`; renderRecipes();
+  const faltantes = Object.keys(RECETAS_FABRICA).filter(id => !recetas[id]);
+  for (const id of faltantes) recetas[id] = { ...RECETAS_FABRICA[id], builtin: true };
+  const ordenadas = {}; for (const id of Object.keys(RECETAS_FABRICA)) ordenadas[id] = recetas[id]; for (const [id, r] of Object.entries(recetas)) if (!ordenadas[id]) ordenadas[id] = r;
+  recetas = ordenadas; guardarRecetas(); $("profileMsg").className = "msg-ok"; $("profileMsg").textContent = `Se restauraron ${faltantes.length} recetas de fábrica.`; mostrarRecetas();
 };
 $("btnNewProfile").onclick = () => {
-  let n = 1, name; do { name = "Mi receta " + n++; } while (Object.values(profiles).some(x => x.name === name));
-  const id = "r" + Date.now(); profiles[id] = { ...P(), name, builtin: false, src: "" }; delete profiles[id].builtin; saveProfiles();
-  editing = id; renderRecipes(); $("ed-name").select(); $("profileMsg").className = "hint"; $("profileMsg").textContent = `Nueva receta creada a partir de ${P().name}. Asígnale el nombre del cultivo y ajusta sus consignas.`;
+  let n = 1, nombre; do { nombre = "Mi receta " + n++; } while (Object.values(recetas).some(x => x.name === nombre));
+  const id = "r" + Date.now(); recetas[id] = { ...recetaActual(), name: nombre, builtin: false, src: "" }; delete recetas[id].builtin; guardarRecetas();
+  editando = id; mostrarRecetas(); $("ed-name").select(); $("profileMsg").className = "hint"; $("profileMsg").textContent = `Nueva receta creada a partir de ${recetaActual().name}. Asígnale el nombre del cultivo y ajusta sus consignas.`;
 };
-$("sowDate").onchange = () => { sowDate = $("sowDate").value || null; store.set("siembra", sowDate); renderRecipes(); render(); };
+$("sowDate").onchange = () => { fechaSiembra = $("sowDate").value || null; almacen.set("siembra", fechaSiembra); mostrarRecetas(); actualizarPantalla(); };
 
-/* ===== Ajustes ===== */
-function applyTheme(t) {
+/* ===== Configuración: apariencia ===== */
+function aplicarTema(t) {
   if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme");
   document.querySelectorAll("#theme button").forEach(b => b.setAttribute("aria-pressed", b.dataset.th === t));
 }
-applyTheme(store.get("theme", "system"));
-$("theme").addEventListener("click", e => { const b = e.target.closest("[data-th]"); if (b) { applyTheme(b.dataset.th); store.set("theme", b.dataset.th); } });
+aplicarTema(almacen.get("theme", "system"));
+$("theme").addEventListener("click", e => { const b = e.target.closest("[data-th]"); if (b) { aplicarTema(b.dataset.th); almacen.set("theme", b.dataset.th); } });
 
-function simAction(a) {
-  const s = sim.s;
-  if (a === "drain") { s.lvl = 8; toast("Depósito al 8 %"); }
-  if (a === "fill") { s.lvl = 98; sim.heat = 0; toast("Depósito lleno"); addEvent("i", "Depósito rellenado", "Tú", "user"); }
-  if (a === "heat") { sim.heat = 9; s.at = 28.5; s.wt = 25; toast("Ola de calor simulada"); }
-  if (a === "frost") { sim.heat = -15; s.at = 1.2; s.wt = 15.2; toast("Helada simulada: el aire bajó a 1,2 °C"); }
-  if (a === "ec") { s.ec = 1.45; toast("CE elevada simulada"); }
-  if (a === "cut") {
-    sim.wifi = !sim.wifi; $("btnCut").textContent = sim.wifi ? "Cortar el WiFi" : "Restablecer el WiFi";
-    toast(sim.wifi ? "WiFi restablecido" : "WiFi cortado: el aviso aparece a los 35 s");
-    if (sim.wifi) ui.last = Date.now();
+function simularSituacion(a) {
+  const s = simulador.s;
+  if (a === "drain") { s.lvl = 8; mostrarMensaje("Depósito al 8 %"); }
+  if (a === "fill") { s.lvl = 98; simulador.calorExtra = 0; mostrarMensaje("Depósito lleno"); agregarEvento("i", "Depósito rellenado", "Tú", "user"); }
+  if (a === "heat") { simulador.calorExtra = 9; s.at = 28.5; s.wt = 25; mostrarMensaje("Ola de calor simulada"); }
+  if (a === "frost") { simulador.calorExtra = -15; s.at = 1.2; s.wt = 15.2; mostrarMensaje("Helada simulada: el aire bajó a 1,2 °C"); }
+  if (a === "ec") { s.ec = 1.45; mostrarMensaje("CE elevada simulada"); }
+  if (a === "clog") {
+    const id = tapadas.size ? [...tapadas][0] : (torresActivas().includes("t5") ? "t5" : torresActivas()[0]);
+    if (!id) return mostrarMensaje("No hay torres activas");
+    if (tapadas.has(id)) { tapadas.delete(id); mostrarMensaje(torres[id].nombre + ": nebulizadores limpios"); agregarEvento("i", torres[id].nombre + ": nebulizadores limpiados", "Tú", "user"); }
+    else { tapadas.add(id); mostrarMensaje(torres[id].nombre + ": nebulizadores tapados"); }
+    $("btnTapar").textContent = tapadas.size ? "Destapar los nebulizadores de " + torres[id].nombre : "Tapar los nebulizadores de una torre";
   }
-  if (a !== "cut" || sim.wifi) tick(); else render();
+  if (a === "cut") {
+    simulador.conWifi = !simulador.conWifi; $("btnCut").textContent = simulador.conWifi ? "Cortar el WiFi" : "Restablecer el WiFi";
+    mostrarMensaje(simulador.conWifi ? "WiFi restablecido" : "WiFi cortado: el aviso aparece a los 35 s");
+    if (simulador.conWifi) vista.ultimaLectura = Date.now();
+  }
+  if (a !== "cut" || simulador.conWifi) cicloSimulacion(); else actualizarPantalla();
 }
 
 /* ===== Navegación ===== */
-const TABS = ["monitoreo", "historial", "control", "recetas", "ajustes"];
-function show(tab) {
-  if (tab !== "ajustes") ui.prevTab = tab;
-  ui.tab = tab;
-  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
-  $("btnSettings").setAttribute("aria-pressed", tab === "ajustes");
+const PESTANAS = ["monitoreo", "torres", "historial", "control", "configuracion"];
+// Torres es una parte de Monitoreo: en el menú queda marcado Monitoreo
+const pestanaDelMenu = tab => tab === "torres" ? "monitoreo" : tab;
+function mostrarPestana(tab) {
+  vista.pestana = tab;
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === pestanaDelMenu(tab)));
   document.querySelectorAll("[data-view]").forEach(v => v.hidden = v.dataset.view !== tab);
-  if (tab === "control") renderAuto(true);
-  if (tab === "recetas") renderRecipes();
-  render();
+  if (tab === "control") mostrarControl(true);
+  if (tab === "configuracion") mostrarRecetas();
+  if (tab === "torres") mostrarTorres();
+  actualizarPantalla();
+  window.scrollTo(0, 0);
 }
-function go(tab) { show(tab); if (location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab); }
-document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => go(b.dataset.tab));
-$("btnSettings").onclick = () => go(ui.tab === "ajustes" ? ui.prevTab : "ajustes");
-$("btnBack").onclick = () => go(ui.prevTab);
-window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (TABS.includes(h)) show(h); });
-const h0 = location.hash.slice(1);
-show(TABS.includes(h0) ? h0 : "monitoreo");
-tick();
-setInterval(tick, 1000);
+function irA(tab) {
+  mostrarPestana(tab);
+  // Guardar la pestaña en la dirección; algunos visores no lo permiten y no pasa nada
+  try { if (location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab); } catch (e) {}
+}
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => irA(b.dataset.tab));
+// Direcciones antiguas (#recetas, #ajustes) llevan a Configuración
+const pestanaDeHash = () => { const h = location.hash.slice(1); return h === "recetas" || h === "ajustes" ? "configuracion" : PESTANAS.includes(h) ? h : null; };
+window.addEventListener("hashchange", () => { const h = pestanaDeHash(); if (h) mostrarPestana(h); });
+
+/* ===== Conexion con Firebase: inicio de sesion, datos reales y roles ===== */
+const configFirebase = {
+  apiKey: "AIzaSyC4QuJ9B8qN9C9PeE6pL1_J28kqgt0eNBw",
+  authDomain: "sistema-aeroponico-1fd7e.firebaseapp.com",
+  databaseURL: "https://sistema-aeroponico-1fd7e-default-rtdb.firebaseio.com",
+  projectId: "sistema-aeroponico-1fd7e",
+  appId: "1:887614551467:web:cec91633d3a91166408eee",
+};
+let modoReal = false;          // true = datos del ESP32; false = demostracion
+let rolUsuario = "administrador";
+let bd = null;                 // base de datos de Firebase
+let raiz = null;               // referencia a /aeroponia
+let relojConexion = null;
+
+const puedeOperar = () => !modoReal || rolUsuario === "administrador";
+const nombreRol = { administrador: "Administrador · control total", tecnico: "Técnico agrícola · solo lectura" };
+const hayFirebase = typeof firebase !== "undefined";
+if (hayFirebase) firebase.initializeApp(configFirebase);
+
+function mostrarApp() {
+  $("pantallaLogin").hidden = true;
+  document.querySelector(".shell").hidden = false;
+  mostrarPestana(pestanaDeHash() || "monitoreo");
+}
+
+/* --- Modo demostracion: el simulador de siempre --- */
+let demoIniciada = false;
+function iniciarDemo() {
+  modoReal = false;
+  $("sesionCorreo").textContent = "Modo demostración";
+  $("sesionRol").textContent = "Datos simulados; no se conecta al cultivo";
+  $("btnSalir").textContent = "Volver al inicio de sesión";
+  mostrarApp();
+  if (!demoIniciada) { demoIniciada = true; cicloSimulacion(); setInterval(cicloSimulacion, 1000); }
+}
+
+/* --- Modo real: datos del ESP32 a traves de Firebase --- */
+function iniciarModoReal(usuario, datosUsuario) {
+  modoReal = true;
+  rolUsuario = datosUsuario.rol;
+  bd = firebase.database();
+  raiz = bd.ref("aeroponia");
+
+  document.querySelector(".demo").hidden = true;
+  $("simCard").hidden = true;
+  $("sesionCorreo").textContent = usuario.email;
+  $("sesionRol").textContent = nombreRol[rolUsuario] || rolUsuario;
+  $("btnSalir").textContent = "Cerrar sesión";
+
+  // Sin datos todavia: todo vacio hasta que el ESP32 publique
+  simulador.s = { lvl: null, ec: null, ph: null, at: null, hum: null, wt: null, lux: null, dli: null };
+  simulador.reles = { riego: false };
+  simulador.dosisEnCurso = null; simulador.ultimaDosis = null; simulador.luzAyer = null;
+  simulador.t = Date.now(); simulador.conWifi = false; vista.ultimaLectura = 0;
+  vista.eventos = []; registros.length = 0;
+
+  // 1. Recetas guardadas (perfiles) y receta en uso (consignas)
+  raiz.child("perfiles").once("value", foto => {
+    if (foto.exists()) recetas = foto.val();
+    raiz.child("consignas").once("value", f2 => {
+      const c = f2.val();
+      if (c && c.id && recetas[c.id]) idRecetaActiva = c.id;
+      else if (rolUsuario === "administrador") subirRecetas();  // primera vez: sube las recetas de fabrica
+      actualizarPantalla();
+    });
+  });
+
+  // 1b. Lista de torres (la administra el administrador; el ESP32 la lee cada 30 s)
+  lecturasTorres = {}; tapadas.clear();
+  raiz.child("torres").on("value", foto => {
+    if (foto.exists()) torres = normalizarTorres(foto.val());
+    else if (rolUsuario === "administrador") raiz.child("torres").set(torresDeFabrica());  // primera vez
+    actualizarPantalla();
+    if (vista.panel && vista.panel.kind === "torre") mostrarPanel();
+  });
+
+  // 2. Estado actual que publica el ESP32 cada 10 s
+  raiz.child("estado").on("value", foto => {
+    const e = foto.val();
+    if (!e) return;
+    simulador.s = { lvl: e.nivel ?? null, ec: e.ce ?? null, ph: e.ph ?? null, at: e.aireTemp ?? null,
+      hum: e.aireHum ?? null, wt: e.aguaTemp ?? null, lux: e.lux ?? null, dli: e.dli ?? null };
+    const r = e.reles || {};
+    simulador.reles.riego = !!r.bomba;
+    simulador.dosisEnCurso = r.a || r.b ? { kind: "nut" } : r.phMas ? { kind: "phup" } : r.phMenos ? { kind: "phdn" } : null;
+    vista.automatico = e.modo !== "manual";
+    lecturasTorres = e.torres || {};
+    simulador.t = e.hora ? e.hora * 1000 : Date.now();
+    vista.ultimaLectura = Date.now();
+    simulador.conWifi = true;
+    actualizarPantalla();
+  });
+
+  // 3. Historial de los ultimos 30 dias (un punto cada 5 min)
+  const desde = String(Math.floor((Date.now() - 30 * 864e5) / 1000));
+  raiz.child("historial").orderByKey().startAt(desde).on("child_added", foto => {
+    const h = foto.val();
+    registros.push({ t: Number(foto.key) * 1000, lvl: h.nivel, ec: h.ce, ph: h.ph, at: h.aireTemp,
+      hum: h.aireHum, wt: h.aguaTemp, lux: h.lux, dli: h.dli });
+    calcularLuzDeAyer();
+  });
+
+  // 4. Bitacora de eventos (los 30 ultimos)
+  const tipos = { grave: ["b", "bad"], aviso: ["w", "warn"], dosis: ["i", "flask"], modo: ["i", "user"] };
+  raiz.child("eventos").limitToLast(30).on("child_added", foto => {
+    const ev = foto.val(), [kind, ic] = tipos[ev.tipo] || ["i", "info"];
+    vista.eventos.unshift({ t: ev.hora * 1000, kind, msg: ev.mensaje, who: ev.tipo === "dosis" ? "Automatización" : "ESP32", ic });
+    if (vista.pestana === "historial") mostrarHistorial();
+  });
+
+  // 5. Si el ESP32 deja de publicar mas de 35 s, se muestra "sin conexion"
+  clearInterval(relojConexion);
+  relojConexion = setInterval(() => {
+    simulador.conWifi = Date.now() - vista.ultimaLectura < 35000;
+    actualizarPantalla();
+  }, 5000);
+
+  mostrarApp();
+}
+
+// La luz de ayer es el ultimo valor acumulado (dli) del dia anterior
+function calcularLuzDeAyer() {
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const ayer = registros.filter(r => r.t < +hoy && r.t >= +hoy - 864e5 && r.dli != null);
+  simulador.luzAyer = ayer.length ? Math.max(...ayer.map(r => r.dli)) : null;
+}
+
+// Ordenes del administrador: se escriben en /aeroponia/control y el ESP32 las lee cada 5 s
+function enviarOrden(cambios, texto) {
+  mostrarMensaje("Enviando orden…");
+  raiz.child("control").update(cambios)
+    .then(() => mostrarMensaje("Orden enviada: " + texto + ". El ESP32 la aplica en menos de 10 s."))
+    .catch(() => mostrarMensaje("No se pudo enviar la orden. Revisa tu conexión o tus permisos."));
+  if (vista.panel) mostrarPanel(); else mostrarControl(true);
+}
+
+// Recetas: todas en /perfiles y la que esta en uso en /consignas (la lee el ESP32)
+function subirRecetas() {
+  if (!modoReal || rolUsuario !== "administrador") return;
+  raiz.child("perfiles").set(recetas);
+  raiz.child("consignas").set({ ...recetaActual(), id: idRecetaActiva })
+    .catch(() => mostrarMensaje("No se pudo guardar la receta en la nube."));
+}
+
+/* --- Inicio de sesion (CU-01) --- */
+const textoError = {
+  "auth/invalid-email": "El correo no tiene un formato válido.",
+  "auth/user-not-found": "Correo o contraseña incorrectos.",
+  "auth/wrong-password": "Correo o contraseña incorrectos.",
+  "auth/invalid-login-credentials": "Correo o contraseña incorrectos.",
+  "auth/too-many-requests": "Demasiados intentos. Espera unos minutos.",
+  "auth/network-request-failed": "Sin conexión a internet.",
+};
+$("formLogin").onsubmit = e => {
+  e.preventDefault();
+  const correo = $("loginCorreo").value.trim(), clave = $("loginClave").value;
+  if (!correo || !clave) { $("loginError").textContent = "Escribe tu correo y tu contraseña."; return; }
+  if (!hayFirebase) { $("loginError").textContent = "No se pudo cargar Firebase. Revisa tu conexión."; return; }
+  $("loginError").textContent = ""; $("btnEntrar").disabled = true; $("btnEntrar").textContent = "Entrando…";
+  firebase.auth().signInWithEmailAndPassword(correo, clave)
+    .catch(err => { $("loginError").textContent = textoError[err.code] || "No se pudo iniciar sesión (" + err.code + ")."; })
+    .finally(() => { $("btnEntrar").disabled = false; $("btnEntrar").textContent = "Entrar"; });
+};
+$("btnDemo").onclick = iniciarDemo;
+$("btnSalir").onclick = () => {
+  if (modoReal) { firebase.auth().signOut(); location.reload(); }
+  else { document.querySelector(".shell").hidden = true; $("pantallaLogin").hidden = false; }
+};
+
+// Al abrir la pagina: si ya habia una sesion, entra directo
+if (hayFirebase) {
+  firebase.auth().onAuthStateChanged(usuario => {
+    if (!usuario || modoReal) return;
+    firebase.database().ref("aeroponia/usuarios/" + usuario.uid).once("value")
+      .then(foto => {
+        const datos = foto.val();
+        if (!datos || !["administrador", "tecnico"].includes(datos.rol)) throw new Error("sin permiso");
+        iniciarModoReal(usuario, datos);
+      })
+      .catch(() => {
+        $("loginError").textContent = "Tu cuenta no tiene acceso a este sistema. Pide al administrador que te habilite.";
+        firebase.auth().signOut();
+      });
+  });
+}
+
 })();
 </script>
