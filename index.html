@@ -137,7 +137,7 @@ section[data-view][hidden] { display: none; }
 .btn.danger { border-color: var(--bad); color: var(--bad); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips button { flex: none; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 14px; min-height: 40px; font-size: 13.5px; font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
 .chips button[aria-pressed=true] { background: var(--tonal); border-color: var(--tonal); color: var(--on-tonal); font-weight: 600; }
 .chips button[aria-pressed=true]::before { content: "✓"; font-weight: 700; }
@@ -342,7 +342,6 @@ details.card[open] > summary { margin-bottom: 12px; }
   </nav>
 
   <div class="app">
-    <div class="demo"><b>Demostración con datos simulados.</b> En el sistema real los datos llegan del ESP32 a través de Firebase. El reloj del cultivo va 30 veces más rápido para que se vean los ciclos.</div>
 
     <header class="top">
       <div class="brand">
@@ -406,7 +405,7 @@ details.card[open] > summary { margin-bottom: 12px; }
           <textarea id="copyArea" class="sr" aria-hidden="true" tabindex="-1"></textarea>
         </div>
         <div class="card">
-          <h2>Bitácora de eventos</h2>
+          <h2>Eventos</h2>
           <ul class="feed" id="feed"></ul>
         </div>
       </section>
@@ -420,15 +419,15 @@ details.card[open] > summary { margin-bottom: 12px; }
         </div>
         <div class="sec-head"><h2>Próximas acciones</h2></div>
         <div class="carousel" id="nexts"></div>
-        <div class="sec-head"><h2>Lazos de control</h2><p class="hint">Consignas de la receta en uso · se editan en Configuración</p></div>
+        <div class="sec-head"><h2>Control</h2><p class="hint">Consignas de los parámetros en uso · se editan en Configuración</p></div>
         <div class="rules" id="rules"></div>
       </section>
 
       <!-- CONFIGURACIÓN: recetas, ciclo, sesión y apariencia -->
       <section data-view="configuracion" aria-labelledby="tab-configuracion" hidden>
         <div class="card">
-          <div class="sec-head" style="margin:0 0 6px"><h2 style="margin:0">Recetas de cultivo</h2><div class="btns"><button type="button" class="btn" id="btnRestore" hidden>Restaurar recetas de fábrica</button><button type="button" class="btn tonal" id="btnNewProfile">+ Crear receta</button></div></div>
-          <p class="hint" style="margin-bottom:12px">Recetas para torre aeropónica vertical de PVC (hortalizas de hoja, aromáticas y fresa). Cada receta reúne las consignas de un cultivo: solución nutritiva, clima y luz, nebulización y dosificación. Activa la del cultivo sembrado.</p>
+          <div class="sec-head" style="margin:0 0 6px"><h2 style="margin:0">Parámetros de cultivo</h2><div class="btns"><button type="button" class="btn" id="btnRestore" hidden>Restaurar parámetros de fábrica</button><button type="button" class="btn tonal" id="btnNewProfile">+ Crear parámetros</button></div></div>
+          <p class="hint" style="margin-bottom:12px">Parámetros para torre aeropónica vertical de PVC (hortalizas de hoja, aromáticas y fresa). Cada conjunto reúne las consignas de un cultivo: solución nutritiva, clima y luz, nebulización y dosificación. Activa la del cultivo sembrado.</p>
           <div class="recipes" id="recipes"></div>
           <p class="hint" id="profileMsg" role="status" style="margin-top:10px"></p>
         </div>
@@ -442,7 +441,7 @@ details.card[open] > summary { margin-bottom: 12px; }
           <div class="seg" id="theme" role="group" aria-label="Tema">
             <button type="button" data-th="system" aria-pressed="true">Como el celular</button><button type="button" data-th="light" aria-pressed="false">Claro</button><button type="button" data-th="dark" aria-pressed="false">Oscuro</button>
           </div></div>
-        <details class="card" id="simCard" open><summary>Probar situaciones (demostración)</summary>
+        <details class="card" id="simCard" open><summary>Probar situaciones</summary>
           <p class="hint" style="margin-bottom:10px">Provoca un problema para ver cómo responde la app.</p>
           <div class="btns">
             <button type="button" class="btn" data-sim="drain">Vaciar el depósito</button>
@@ -566,7 +565,7 @@ function agregarEvento(kind, msg, who = "Sistema", ic = "info", t = simulador.t)
   vista.eventos.unshift({ t, kind, msg, who, ic });
   if (vista.eventos.length > 80) vista.eventos.length = 80;
 }
-agregarEvento("i", "Equipo conectado. Receta en uso: " + recetaActual().name, "Sistema", "info");
+agregarEvento("i", "Equipo conectado. Parámetros en uso: " + recetaActual().name, "Sistema", "info");
 
 function cicloSimulacion() {
   if (!simulador.conWifi) { actualizarPantalla(); return; }
@@ -881,7 +880,7 @@ function actualizarPantalla() {
   if (simulador.conWifi) { conexion.dataset.s = "ok"; $("connText").innerHTML = `En línea<span class="ctime"> · ${horaMin(simulador.t)}</span>`; }
   else if (segundos < 35) { conexion.dataset.s = "wait"; $("connText").textContent = `Sin datos hace ${segundos} s`; }
   else { conexion.dataset.s = "lost"; $("connText").textContent = "Sin conexión"; }
-  $("profileLine").textContent = "Receta: " + p.name;
+  $("profileLine").textContent = "Parámetros: " + p.name;
 
   const graves = alarmas.filter(x => x.lv === "bad").length, avisos = alarmas.length - graves, estadoGeneral = graves ? "bad" : avisos ? "warn" : "ok";
   $("summary").dataset.s = estadoGeneral; $("sumIcon").innerHTML = ICONOS[estadoGeneral];
@@ -928,7 +927,7 @@ function mostrarPanel() {
     const v = buscarVariable(key), val = valorDe(v), e = val == null ? estado("warn", "Sin dato", "El sensor no está enviando lecturas") : v.eval(val, p);
     titulo = v.name;
     contenido = `<div class="meas" data-s="${e.s}" style="display:grid;gap:6px"><span class="num">${formatoNum(val, v.d)}<small>${v.unit}</small></span>${barraRango(v, val, p)}<span class="state">${ICONOS[e.s]}${e.label}</span><span class="ideal">Ideal: ${v.ideal(p)}</span>${e.eff ? `<span class="eff">${e.eff}</span>` : ""}</div>
-      <dl class="kv"><div><dt>Qué es</dt><dd>${v.what}</dd></div><div><dt>Rango ideal para ${escaparHtml(p.name.toLowerCase())}</dt><dd>${v.ideal(p)} <span class="hint">(${escaparHtml(p.src || "receta propia")})</span></dd></div><div><dt>Qué hace el sistema</dt><dd>${v.does(p)}</dd></div></dl>
+      <dl class="kv"><div><dt>Qué es</dt><dd>${v.what}</dd></div><div><dt>Rango ideal para ${escaparHtml(p.name.toLowerCase())}</dt><dd>${v.ideal(p)} <span class="hint">(${escaparHtml(p.src || "parámetros propios")})</span></dd></div><div><dt>Qué hace el sistema</dt><dd>${v.does(p)}</dd></div></dl>
       <div><div class="label">Últimas 24 horas</div><svg class="plot" id="sheetPlot" viewBox="0 0 640 220" role="img" aria-label="Gráfica de 24 horas de ${v.name}"></svg></div>`;
   } else {
     const d = estadoEquipo(key); titulo = d.name;
@@ -1065,7 +1064,7 @@ $("btnCopy").onclick = async () => {
 function mostrarControl(full) {
   const p = recetaActual(), s = simulador.s, R = simulador.reles;
   $("swAuto").setAttribute("aria-checked", vista.automatico); $("swAuto").disabled = !puedeOperar(); $("swAuto").closest(".row").querySelector(".t").textContent = "Modo de operación: " + (vista.automatico ? "automático" : "manual");
-  $("autoDesc").textContent = vista.automatico ? "El ESP32 ejecuta los lazos de control de la receta (nebulización y dosificación de CE y pH) y vigila la luz diaria y el riesgo de helada." : "Operación manual de actuadores. Si se pierde la comunicación durante 5 min, el ESP32 vuelve a modo automático.";
+  $("autoDesc").textContent = vista.automatico ? "El ESP32 ejecuta los lazos de control de los parámetros (nebulización y dosificación de CE y pH) y vigila la luz diaria y el riesgo de helada." : "Operación manual de actuadores. Si se pierde la comunicación durante 5 min, el ESP32 vuelve a modo automático.";
   $("autoConfirm").innerHTML = vista.confirmarManual ? `<div class="confirm">¿Cambiar a modo manual? Los lazos de control quedarán en pausa; la protección de la bomba por nivel sigue activa.
     <div class="btns"><button type="button" class="btn primary" data-c="manual-yes">Sí, cambiar a manual</button><button type="button" class="btn" data-c="no">Cancelar</button></div></div>` : "";
   const pausa = esDeDia(simulador.t) ? p.pausaDia : p.pausaNoche, restante = ((R.riego ? p.riegoSeg : pausa) * 1000 - (simulador.t - simulador.inicioCiclo)) / 1000;
@@ -1104,35 +1103,35 @@ function mostrarRecetas() {
     const formulario = `<div class="edit">
         <label class="field" for="ed-name">Nombre del cultivo<input type="text" id="ed-name" value="${escaparHtml(r.name)}" maxlength="30"></label>
         ${CAMPOS_RECETA.map(([g, fs]) => `<div class="label">${g}</div><div class="fields wide">${fs.map(([k, n, t]) => `<label class="field" for="ed-${k}">${n}<input type="${t === "time" ? "time" : "text"}" ${t ? "" : 'inputmode="decimal"'} id="ed-${k}" value="${val(k, t)}"></label>`).join("")}</div>`).join("")}
-        <div class="btns"><button type="button" class="btn primary" data-rsave="${id}">Guardar receta</button><button type="button" class="btn" data-rcancel="1">Cancelar</button>
+        <div class="btns"><button type="button" class="btn primary" data-rsave="${id}">Guardar parámetros</button><button type="button" class="btn" data-rcancel="1">Cancelar</button>
           ${modificada ? `<button type="button" class="btn" data-rreset="${id}">Restablecer valores de la fuente</button>` : ""}</div>
         <p class="hint" id="ed-msg" role="status"></p></div>`;
-    const confirmarBorrado = preguntaBorrar === id ? `<div class="confirm">¿Eliminar la receta «${escaparHtml(r.name)}»? Esta acción no se puede deshacer${r.builtin ? " (podrás restaurarla desde «Restaurar recetas de fábrica»)" : ""}.
+    const confirmarBorrado = preguntaBorrar === id ? `<div class="confirm">¿Eliminar los parámetros «${escaparHtml(r.name)}»? Esta acción no se puede deshacer${r.builtin ? " (podrás restaurarla desde «Restaurar parámetros de fábrica»)" : ""}.
         <div class="btns"><button type="button" class="btn primary" data-rdelyes="${id}">Sí, eliminar</button><button type="button" class="btn" data-rcancel="1">Cancelar</button></div></div>` : "";
     return `<div class="recipe" data-active="${enUso}">
       <div class="top"><span class="nm">${escaparHtml(r.name)}</span>${enUso ? `<span class="badge-on">En uso</span>` : ""}</div>
       <div class="vals">pH ${formatoNum(r.phMin)}–${formatoNum(r.phMax)} · CE ${formatoNum(r.ecMin)}–${formatoNum(r.ecMax)} mS/cm<br>T aire ${r.aireMin}–${r.aireMax} °C · Luz ${formatoNum(r.dliMin, 0)}–${formatoNum(r.dliMax, 0)} mol/m²·día · Nebulización ${r.riegoSeg} s / ${r.pausaDia} s</div>
-      <div class="src">${r.builtin ? "Fuente: " + escaparHtml(r.src) + (modificada ? " · modificada" : "") : "Receta propia"}</div>
-      ${!puedeOperar() ? "" : editando === id ? formulario : preguntaBorrar === id ? confirmarBorrado : `<div class="btns">${enUso ? "" : `<button type="button" class="btn primary" data-ruse="${id}">Usar esta receta</button>`}<button type="button" class="btn" data-redit="${id}">Editar</button>
-        <button type="button" class="btn danger" data-rdel="${id}" ${enUso ? `disabled title="Activa otra receta antes de eliminar esta"` : ""}>Eliminar</button></div>${enUso ? `<p class="hint" style="font-size:12px">Para eliminarla, activa antes otra receta.</p>` : ""}`}
+      <div class="src">${r.builtin ? "Fuente: " + escaparHtml(r.src) + (modificada ? " · modificada" : "") : "Parámetros propios"}</div>
+      ${!puedeOperar() ? "" : editando === id ? formulario : preguntaBorrar === id ? confirmarBorrado : `<div class="btns">${enUso ? "" : `<button type="button" class="btn primary" data-ruse="${id}">Usar estos parámetros</button>`}<button type="button" class="btn" data-redit="${id}">Editar</button>
+        <button type="button" class="btn danger" data-rdel="${id}" ${enUso ? `disabled title="Activa otros parámetros antes de eliminar estos"` : ""}>Eliminar</button></div>${enUso ? `<p class="hint" style="font-size:12px">Para eliminarlos, activa antes otros parámetros.</p>` : ""}`}
     </div>`;
   }).join("");
   const faltantes = Object.keys(RECETAS_FABRICA).filter(id => !recetas[id]);
   $("btnRestore").hidden = !faltantes.length || !puedeOperar();
   $("btnNewProfile").hidden = !puedeOperar();
   $("sowDate").disabled = !puedeOperar();
-  $("btnRestore").textContent = `Restaurar recetas de fábrica (${faltantes.length})`;
+  $("btnRestore").textContent = `Restaurar parámetros de fábrica (${faltantes.length})`;
   $("sowDate").value = fechaSiembra || ""; $("sowDays").textContent = diasDeCultivo() + " días";
 }
 const leerNumero = id => parseFloat(($(id).value || "").replace(",", "."));
 $("recipes").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const m = $("profileMsg");
-  if (b.dataset.ruse) { idRecetaActiva = b.dataset.ruse; guardarRecetas(); agregarEvento("i", "Receta activada: " + recetaActual().name, "Tú", "user"); m.className = "msg-ok"; m.textContent = `Receta de ${recetaActual().name} activada. El ESP32 tomará las consignas en menos de un minuto.`; actualizarPantalla(); mostrarRecetas(); }
+  if (b.dataset.ruse) { idRecetaActiva = b.dataset.ruse; guardarRecetas(); agregarEvento("i", "Parámetros activados: " + recetaActual().name, "Tú", "user"); m.className = "msg-ok"; m.textContent = `Parámetros de ${recetaActual().name} activados. El ESP32 tomará las consignas en menos de un minuto.`; actualizarPantalla(); mostrarRecetas(); }
   if (b.dataset.redit) { editando = b.dataset.redit; preguntaBorrar = null; mostrarRecetas(); $("ed-name").focus(); }
   if (b.dataset.rcancel) { editando = null; preguntaBorrar = null; mostrarRecetas(); }
   if (b.dataset.rdel) { preguntaBorrar = b.dataset.rdel; editando = null; mostrarRecetas(); }
-  if (b.dataset.rdelyes) { const id = b.dataset.rdelyes, n = recetas[id].name; if (id === idRecetaActiva) return; delete recetas[id]; preguntaBorrar = null; guardarRecetas(); m.className = "msg-ok"; m.textContent = `Receta «${n}» eliminada.`; agregarEvento("w", "Receta eliminada: " + n, "Tú", "user"); mostrarRecetas(); }
-  if (b.dataset.rreset) { const id = b.dataset.rreset; recetas[id] = { ...RECETAS_FABRICA[id], builtin: true }; editando = null; guardarRecetas(); m.className = "msg-ok"; m.textContent = `Receta de ${recetas[id].name} restablecida a los valores de su fuente.`; actualizarPantalla(); mostrarRecetas(); }
+  if (b.dataset.rdelyes) { const id = b.dataset.rdelyes, n = recetas[id].name; if (id === idRecetaActiva) return; delete recetas[id]; preguntaBorrar = null; guardarRecetas(); m.className = "msg-ok"; m.textContent = `Parámetros «${n}» eliminados.`; agregarEvento("w", "Parámetros eliminados: " + n, "Tú", "user"); mostrarRecetas(); }
+  if (b.dataset.rreset) { const id = b.dataset.rreset; recetas[id] = { ...RECETAS_FABRICA[id], builtin: true }; editando = null; guardarRecetas(); m.className = "msg-ok"; m.textContent = `Parámetros de ${recetas[id].name} restablecidos a los valores de su fuente.`; actualizarPantalla(); mostrarRecetas(); }
   if (b.dataset.rsave) {
     const id = b.dataset.rsave, nombre = $("ed-name").value.trim(), v = {}, errores = [];
     for (const [, fs] of CAMPOS_RECETA) for (const [k, n, t] of fs) {
@@ -1140,7 +1139,7 @@ $("recipes").addEventListener("click", e => {
       else { const x = leerNumero("ed-" + k); if (!Number.isFinite(x) || (x < 0 && k !== "heladaMin")) errores.push(`«${n}» debe ser un número.`); else v[k] = x; }
     }
     if (!nombre) errores.push("Escribe el nombre del cultivo.");
-    if (Object.entries(recetas).some(([k, x]) => k !== id && x.name.toLowerCase() === nombre.toLowerCase())) errores.push("Ya hay una receta con ese nombre.");
+    if (Object.entries(recetas).some(([k, x]) => k !== id && x.name.toLowerCase() === nombre.toLowerCase())) errores.push("Ya hay unos parámetros con ese nombre.");
     if (!errores.length) {
       if (v.phMin >= v.phMax) errores.push("pH mínimo debe ser menor que pH máximo.");
       if (v.phMin < 3 || v.phMax > 9) errores.push("El pH debe estar entre 3 y 9.");
@@ -1153,19 +1152,19 @@ $("recipes").addEventListener("click", e => {
       if (v.pausaDia > 1800 || v.pausaNoche > 1800) errores.push("Pausas mayores de 30 min ponen en riesgo las raíces.");
     }
     if (errores.length) { $("ed-msg").className = "msg-err"; $("ed-msg").textContent = errores.join(" "); return; }
-    Object.assign(recetas[id], { name: nombre, ...v }); editando = null; guardarRecetas(); m.className = "msg-ok"; m.textContent = `Receta «${nombre}» guardada.`; agregarEvento("i", "Receta modificada: " + nombre, "Tú", "user"); actualizarPantalla(); mostrarRecetas();
+    Object.assign(recetas[id], { name: nombre, ...v }); editando = null; guardarRecetas(); m.className = "msg-ok"; m.textContent = `Parámetros «${nombre}» guardados.`; agregarEvento("i", "Parámetros modificados: " + nombre, "Tú", "user"); actualizarPantalla(); mostrarRecetas();
   }
 });
 $("btnRestore").onclick = () => {
   const faltantes = Object.keys(RECETAS_FABRICA).filter(id => !recetas[id]);
   for (const id of faltantes) recetas[id] = { ...RECETAS_FABRICA[id], builtin: true };
   const ordenadas = {}; for (const id of Object.keys(RECETAS_FABRICA)) ordenadas[id] = recetas[id]; for (const [id, r] of Object.entries(recetas)) if (!ordenadas[id]) ordenadas[id] = r;
-  recetas = ordenadas; guardarRecetas(); $("profileMsg").className = "msg-ok"; $("profileMsg").textContent = `Se restauraron ${faltantes.length} recetas de fábrica.`; mostrarRecetas();
+  recetas = ordenadas; guardarRecetas(); $("profileMsg").className = "msg-ok"; $("profileMsg").textContent = `Se restauraron ${faltantes.length} conjuntos de parámetros de fábrica.`; mostrarRecetas();
 };
 $("btnNewProfile").onclick = () => {
-  let n = 1, nombre; do { nombre = "Mi receta " + n++; } while (Object.values(recetas).some(x => x.name === nombre));
+  let n = 1, nombre; do { nombre = "Mis parámetros " + n++; } while (Object.values(recetas).some(x => x.name === nombre));
   const id = "r" + Date.now(); recetas[id] = { ...recetaActual(), name: nombre, builtin: false, src: "" }; delete recetas[id].builtin; guardarRecetas();
-  editando = id; mostrarRecetas(); $("ed-name").select(); $("profileMsg").className = "hint"; $("profileMsg").textContent = `Nueva receta creada a partir de ${recetaActual().name}. Asígnale el nombre del cultivo y ajusta sus consignas.`;
+  editando = id; mostrarRecetas(); $("ed-name").select(); $("profileMsg").className = "hint"; $("profileMsg").textContent = `Nuevos parámetros creados a partir de ${recetaActual().name}. Asígnale el nombre del cultivo y ajusta sus consignas.`;
 };
 $("sowDate").onchange = () => { fechaSiembra = $("sowDate").value || null; almacen.set("siembra", fechaSiembra); mostrarRecetas(); actualizarPantalla(); };
 
@@ -1364,7 +1363,7 @@ function subirRecetas() {
   if (!modoReal || rolUsuario !== "administrador") return;
   raiz.child("perfiles").set(recetas);
   raiz.child("consignas").set({ ...recetaActual(), id: idRecetaActiva })
-    .catch(() => mostrarMensaje("No se pudo guardar la receta en la nube."));
+    .catch(() => mostrarMensaje("No se pudo guardar los parámetros en la nube."));
 }
 
 /* --- Inicio de sesion (CU-01) --- */
